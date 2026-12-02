@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Router } from '@/uni_modules/route-bestX/hooks/useRouter.uts';
-import { setupRouteGuards } from '@/src/router/guards/index.uts';
+import { setupRouteGuards } from '@/src/router/guards/index.ts';
 import { runAfterEachHooks, runRouterGuard } from '@/uni_modules/route-bestX/index.uts';
 import type { RouteTarget } from '@/uni_modules/route-bestX/index.uts';
 

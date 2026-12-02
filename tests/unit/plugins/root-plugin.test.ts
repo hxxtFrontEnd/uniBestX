@@ -23,7 +23,7 @@ describe('uniRootX plugin', () => {
     try {
       fs.mkdirSync(path.join(root, 'src/tabbar'), { recursive: true });
       fs.writeFileSync(path.join(root, 'src/AppRoot.uvue'), '');
-      fs.writeFileSync(path.join(root, 'src/tabbar/config.uts'), `export const config = { list: [{ pagePath: '${home}', text: '首页' }] };`);
+      fs.writeFileSync(path.join(root, 'src/tabbar/config.ts'), `export const config = { list: [{ pagePath: '${home}', text: '首页' }] };`);
       fs.writeFileSync(path.join(root, 'pages.json'), JSON.stringify({
         pages: [{ path: home }],
         subPackages: [{ root: 'src/sub/details', pages: [{ path: 'details' }] }]

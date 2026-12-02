@@ -9,85 +9,7 @@
   2. 深度适配 uni-app X 原生渲染引擎（Android Kotlin / iOS Swift / Web / 小程序），
      内置了底部安全区（Home条）动态计算、页面占位防遮挡、国际化多语言翻译以及徽标（Badge）渲染。
 -->
-<template>
-  <view class="template-tabbar-wrapper">
-    <!-- ================================================================== -->
-    <!-- 1. 底部占位高度块 (Placeholder)                                     -->
-    <!-- 目的：当底部 TabBar 采用 position: fixed 定位脱离文档流时，             -->
-    <!-- 此占位块在文档流中撑开相同高度，防止列表滚动到底部时被 TabBar 遮挡内容。   -->
-    <!-- ================================================================== -->
-    <view
-      v-if="showPlaceholder"
-      class="template-tabbar-placeholder"
-      :style="{ height: `${tabbarPlaceholderHeight}px` }"
-    />
-
-    <!-- ================================================================== -->
-    <!-- 2. 底部固定定位主容器 (Fixed Bar)                                   -->
-    <!-- 包含主交互按钮行与底部 iPhone/Android 全面屏安全区填充垫高。           -->
-    <!-- ================================================================== -->
-    <view
-      class="template-tabbar-fixed"
-      :style="{
-        height: `${height + safeAreaBottom}px`,
-        backgroundColor: themeTokens.tabBg,
-        borderTopColor: themeTokens.tabBorder
-      }"
-    >
-      <!-- 主内容交互行（高度固定为 props.height） -->
-      <view class="template-tabbar-content" :style="{ height: `${height}px` }">
-        <!-- 遍历 Tab 列表项（tabbarList 自动包含标准配置与居中 midButton 鼓包项） -->
-        <view
-          v-for="(item, index) in tabbarList"
-          :key="index"
-          class="template-tabbar-item"
-          @click="onTabClick(index)"
-        >
-          <!-- 图标与徽标容器（相对定位，作为角标 absolute 的基准父级） -->
-          <view class="item-icon-box">
-            <!-- 形式 A：uni-icons 字体矢量图标 -->
-            <uni-icons
-              v-if="item.iconType == 'icon'"
-              :type="getItemIcon(item, index)"
-              :size="22"
-              :color="getItemColor(index)"
-            />
-            <!-- 形式 B：本地图片/静态资源图标 -->
-            <image
-              v-else
-              :src="getItemIconPath(item, index)"
-              class="item-icon-img"
-            />
-
-            <!-- 徽标状态 1：纯圆点小红点 (badge === 'dot') -->
-            <view v-if="item.badge == 'dot'" class="badge-dot" />
-
-            <!-- 徽标状态 2：带具体数值的数字角标 (badge === number) -->
-            <view v-else-if="typeof item.badge == 'number'" class="badge-num">
-              <text class="badge-num-text">{{ item.badge }}</text>
-            </view>
-          </view>
-
-          <!-- Tab 文本标签（内置 $t 国际化翻译转换，根据选中态自适应粗细与高亮颜色） -->
-          <text
-            class="item-text"
-            :style="{
-              color: getItemColor(index),
-              fontWeight: curIdx == index ? '600' : 'normal'
-            }"
-          >
-            {{ formatTabbarText(item.text) }}
-          </text>
-        </view>
-      </view>
-
-      <!-- 底部安全区垫高填充块（高度为 safeAreaBottom，背景与 TabBar 保持一致） -->
-      <view :style="{ height: `${safeAreaBottom}px` }" />
-    </view>
-  </view>
-</template>
-
-<script setup lang="uts">
+<script setup lang="ts">
 import { onMounted } from 'vue';
 import {
   TABBAR_HEIGHT,
@@ -95,8 +17,8 @@ import {
   useTabbarI18n,
   useTabbarMetrics,
   useTabbarTheme
-} from '@/src/tabbar/index.uts';
-import type { CustomTabBarItem } from '@/src/tabbar/index.uts';
+} from '@/src/tabbar/index.ts';
+import type { CustomTabBarItem } from '@/src/tabbar/index.ts';
 
 // ==========================================
 // Props 组件属性定义
@@ -192,6 +114,84 @@ function getItemIconPath(item: CustomTabBarItem, index: number): string {
   return item.iconPath ?? '';
 }
 </script>
+
+<template>
+  <view class="template-tabbar-wrapper">
+    <!-- ================================================================== -->
+    <!-- 1. 底部占位高度块 (Placeholder)                                     -->
+    <!-- 目的：当底部 TabBar 采用 position: fixed 定位脱离文档流时，             -->
+    <!-- 此占位块在文档流中撑开相同高度，防止列表滚动到底部时被 TabBar 遮挡内容。   -->
+    <!-- ================================================================== -->
+    <view
+      v-if="props.showPlaceholder"
+      class="template-tabbar-placeholder"
+      :style="{ height: `${tabbarPlaceholderHeight}px` }"
+    />
+
+    <!-- ================================================================== -->
+    <!-- 2. 底部固定定位主容器 (Fixed Bar)                                   -->
+    <!-- 包含主交互按钮行与底部 iPhone/Android 全面屏安全区填充垫高。           -->
+    <!-- ================================================================== -->
+    <view
+      class="template-tabbar-fixed"
+      :style="{
+        height: `${props.height + safeAreaBottom}px`,
+        backgroundColor: themeTokens.tabBg,
+        borderTopColor: themeTokens.tabBorder
+      }"
+    >
+      <!-- 主内容交互行（高度固定为 props.height） -->
+      <view class="template-tabbar-content" :style="{ height: `${props.height}px` }">
+        <!-- 遍历 Tab 列表项（tabbarList 自动包含标准配置与居中 midButton 鼓包项） -->
+        <view
+          v-for="(item, index) in tabbarList"
+          :key="index"
+          class="template-tabbar-item"
+          @click="onTabClick(index)"
+        >
+          <!-- 图标与徽标容器（相对定位，作为角标 absolute 的基准父级） -->
+          <view class="item-icon-box">
+            <!-- 形式 A：uni-icons 字体矢量图标 -->
+            <uni-icons
+              v-if="item.iconType == 'icon'"
+              :type="getItemIcon(item, index)"
+              :size="22"
+              :color="getItemColor(index)"
+            />
+            <!-- 形式 B：本地图片/静态资源图标 -->
+            <image
+              v-else
+              :src="getItemIconPath(item, index)"
+              class="item-icon-img"
+            />
+
+            <!-- 徽标状态 1：纯圆点小红点 (badge === 'dot') -->
+            <view v-if="item.badge == 'dot'" class="badge-dot" />
+
+            <!-- 徽标状态 2：带具体数值的数字角标 (badge === number) -->
+            <view v-else-if="typeof item.badge == 'number'" class="badge-num">
+              <text class="badge-num-text">{{ item.badge }}</text>
+            </view>
+          </view>
+
+          <!-- Tab 文本标签（内置 $t 国际化翻译转换，根据选中态自适应粗细与高亮颜色） -->
+          <text
+            class="item-text"
+            :style="{
+              color: getItemColor(index),
+              fontWeight: curIdx == index ? '600' : 'normal'
+            }"
+          >
+            {{ formatTabbarText(item.text) }}
+          </text>
+        </view>
+      </view>
+
+      <!-- 底部安全区垫高填充块（高度为 safeAreaBottom，背景与 TabBar 保持一致） -->
+      <view :style="{ height: `${safeAreaBottom}px` }" />
+    </view>
+  </view>
+</template>
 
 <style scoped>
 /* 整个 TabBar 最外层容器 */

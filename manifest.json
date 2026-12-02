@@ -1,6 +1,6 @@
 {
 	"name": "unibestX",
-	"appid": "__UNI__B120614",
+	"appid": "",
 	"description": "",
 	"versionName": "1.0.0",
 	"versionCode": "100",
@@ -26,16 +26,16 @@
 	},
 	"app-harmony": {
 		"distribute": {
-			"bundleName": "com.bigScreen.qizhi",
+			"bundleName": "com.example.unibestx",
 			"signingConfigs": {
 				"default": {
-					"certpath": "/Users/chenqi/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1785394649196.cer",
-					"keyAlias": "debugKey",
-					"keyPassword": "0000001B93BBB9B62A487A04FD8306E077C8FE542BDFD995CE951E13BEF4E7ED88666ED9C3FFE6BA2C3ED6",
-					"profile": "/Users/chenqi/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1786603228952.p7b",
+					"certpath": "",
+					"keyAlias": "",
+					"keyPassword": "",
+					"profile": "",
 					"signAlg": "SHA256withECDSA",
-					"storeFile": "/Users/chenqi/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1785394649196.p12",
-					"storePassword": "0000001B93BBB9B62A487A04FD8306E077C8FE542BDFD995CE951E13BEF4E7ED88666ED9C3FFE6BA2C3ED6"
+					"storeFile": "",
+					"storePassword": ""
 				}
 			}
 		}
@@ -82,13 +82,13 @@
 	"vueVersion": "3",
 	"uniCloud": {
 		"provider": "alipay",
-		"spaceId": "env-00jy6p9vat6w",
+		"spaceId": "",
 		"accessKey": "",
 		"secretKey": ""
 	},
 	"uni-app-x": {
 		"styleIsolationVersion": "2",
-		"vapor-default-script-lang": "uts",
+		"vapor-default-script-lang": "ts",
 		"vapor": true,
 		"vapor-render-target": "bytecode"
 	},

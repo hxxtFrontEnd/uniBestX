@@ -1,4 +1,4 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from '@/uni_modules/route-bestX/index.uts';
 

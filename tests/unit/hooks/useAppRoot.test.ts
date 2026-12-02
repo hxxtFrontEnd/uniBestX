@@ -5,8 +5,8 @@ import {
   APP_ROOT_INSTANCE_KEY,
   setGlobalAppRootContext,
   useAppRoot
-} from '@/src/hooks/useAppRoot.uts';
-import type { AppRootContext } from '@/src/hooks/useAppRoot.uts';
+} from '@/src/hooks/useAppRoot.ts';
+import type { AppRootContext } from '@/src/hooks/useAppRoot.ts';
 
 describe('useAppRoot hook', () => {
   it('returns null when outside of AppRoot context and not mounted (no fake fallback)', () => {

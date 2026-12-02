@@ -1,6 +1,6 @@
-<script setup lang="uts">
-import type { CustomTabBarItem } from '@/src/tabbar/index.uts';
-import { useTabbar, useTabbarI18n, useTabbarTheme } from '@/src/tabbar/index.uts';
+<script setup lang="ts">
+import type { CustomTabBarItem } from '@/src/tabbar/index.ts';
+import { useTabbar, useTabbarI18n, useTabbarTheme } from '@/src/tabbar/index.ts';
 
 const props = defineProps({
   item: {
@@ -82,7 +82,7 @@ function getText(text: string): string {
 
 <template>
   <!-- 中间鼓包特殊样式：绝对定位向上突起（Bulge midButton） -->
-  <view v-if="isBulge" class="bulge-item-container">
+  <view v-if="props.isBulge" class="bulge-item-container">
     <view class="bulge-circle" :style="{ backgroundColor: activeThemeColor }">
       <!-- uni-icons 字体图标 -->
       <uni-icons
@@ -129,7 +129,7 @@ function getText(text: string): string {
     <!-- 标签文字（支持 i18n 多语言） -->
     <text
       class="tabbar-item-text"
-      :style="{ color: textColor, fontWeight: curIdx == index ? '600' : 'normal' }"
+      :style="{ color: textColor, fontWeight: curIdx == props.index ? '600' : 'normal' }"
     >
       {{ getText(tabbarItem.text) }}
     </text>

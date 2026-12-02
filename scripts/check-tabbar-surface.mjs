@@ -57,7 +57,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FACADE = path.join(ROOT, 'src/tabbar/index.uts');
+const FACADE = path.join(ROOT, 'src/tabbar/index.ts');
 const BASELINE = path.join(ROOT, 'docs/superpowers/plans/tabbar-surface-baseline.txt');
 const USAGE = '用法：node scripts/check-tabbar-surface.mjs [--write | --expect <数量>]';
 
@@ -130,7 +130,7 @@ function resolveModule(fromFile, spec) {
   const base = spec.startsWith('@/')
     ? path.join(ROOT, spec.slice(2))
     : path.resolve(path.dirname(fromFile), spec);
-  const candidates = [base, `${base}.uts`, `${base}.ts`, path.join(base, 'index.uts'), path.join(base, 'index.ts')];
+  const candidates = [base, `${base}.uts`, `${base}.ts`, path.join(base, 'index.ts'), path.join(base, 'index.ts')];
   for (const c of candidates) {
     if (fs.existsSync(c) && fs.statSync(c).isFile())
       return c;

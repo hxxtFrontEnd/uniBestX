@@ -1,8 +1,8 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { useThemeStore } from '@/src/store/index.uts';
-import { curIdx } from '@/src/tabbar/index.uts';
-import { hideToast, toastState } from './toastService.uts';
+import { useThemeStore } from '@/src/store/index.ts';
+import { curIdx } from '@/src/tabbar/index.ts';
+import { hideToast, toastState } from './toastService.ts';
 
 const themeStore = useThemeStore();
 

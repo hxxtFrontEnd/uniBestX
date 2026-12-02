@@ -1,5 +1,5 @@
-<script setup lang="uts">
-import { useToast } from '@/src/components/AppToast/useToast.uts';
+<script setup lang="ts">
+import { useToast } from '@/src/components/AppToast/useToast.ts';
 
 const toast = useToast();
 
@@ -65,7 +65,7 @@ function onShowDingPromise(): void {
     <view class="p-[14px] rounded-[12px] border-[1px] border-solid bg-[#f8fafc] border-[#e2e8f0]">
       <!-- 快捷导入代码示例 -->
       <view class="rounded-[8px] bg-[#0f172a] p-[10px] flex flex-col">
-        <text class="text-[11px] leading-[18px] text-[#e2e8f0]" style="font-family: monospace;">import { useToast } from '@/src/components/AppToast/useToast.uts';</text>
+        <text class="text-[11px] leading-[18px] text-[#e2e8f0]" style="font-family: monospace;">import { useToast } from '@/src/components/AppToast/useToast.ts';</text>
         <text class="text-[11px] leading-[18px] text-[#38bdf8] mt-[2px]" style="font-family: monospace;">const toast = useToast();</text>
         <text class="text-[11px] leading-[18px] text-[#a7f3d0] mt-[2px]" style="font-family: monospace;">toast.success('操作成功');</text>
       </view>

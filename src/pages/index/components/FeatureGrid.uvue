@@ -1,4 +1,4 @@
-<script setup lang="uts">
+<script setup lang="ts">
 type FeatureItem = {
   id: string;
   title: string;
@@ -50,7 +50,7 @@ const featureList: Array<FeatureItem> = [
     id: 'store',
     title: '📦 全局状态管理',
     desc: 'Pinia・Vapor/VDOM双模式',
-    configPath: 'src/store/index.uts',
+    configPath: 'src/store/index.ts',
     bgColor: '#8b5cf60f',
     borderColor: '#8b5cf626',
     textColor: '#7c3aed'
@@ -59,7 +59,7 @@ const featureList: Array<FeatureItem> = [
     id: 'tabbar',
     title: '🚀 多策略 TabBar',
     desc: '5 种策略・单页保活零白屏',
-    configPath: 'src/tabbar/config.uts',
+    configPath: 'src/tabbar/config.ts',
     bgColor: '#10b9810f',
     borderColor: '#10b98126',
     textColor: '#059669'
@@ -149,7 +149,7 @@ const featureList: Array<FeatureItem> = [
     id: 'theme',
     title: '🎨 主题与暗黑模式',
     desc: '主色调换肤・跟随系统外观',
-    configPath: 'src/theme/index.uts',
+    configPath: 'src/theme/index.ts',
     bgColor: '#a855f70f',
     borderColor: '#a855f726',
     textColor: '#9333ea'
@@ -158,7 +158,7 @@ const featureList: Array<FeatureItem> = [
     id: 'i18n',
     title: '🌍 i18n 国际化',
     desc: '中英多语言・即时动态切换',
-    configPath: 'src/i18n/index.uts',
+    configPath: 'src/i18n/index.ts',
     bgColor: '#e11d480f',
     borderColor: '#e11d4826',
     textColor: '#e11d48'

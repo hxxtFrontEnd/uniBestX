@@ -1,9 +1,9 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import type { ComponentPublicInstance } from 'vue';
-import { useAppRoot } from '@/src/hooks/useAppRoot.uts';
-import { curIdx, resolveTabIndexByKey, useTabPage, useTabPageShell } from '@/src/tabbar/index.uts';
-import { onNavbarPullDownRefresh, stopNavbarPullDownRefresh } from '@/src/layouts/navbar/utils/index.uts';
+import { useAppRoot } from '@/src/hooks/useAppRoot.ts';
+import { curIdx, resolveTabIndexByKey, useTabPage, useTabPageShell } from '@/src/tabbar/index.ts';
+import { onNavbarPullDownRefresh, stopNavbarPullDownRefresh } from '@/src/layouts/navbar/utils/index.ts';
 import { useRouter } from '@/uni_modules/route-bestX/index.uts';
 
 definePage(() => {
@@ -105,109 +105,32 @@ type FunctionDemoItem = {
 
 const demoList: Array<FunctionDemoItem> = [
   {
-    id: 'mpHtml',
-    title: 'mp-html 富文本渲染',
-    desc: '轻量高效富文本组件，支持 HTML 标签解析、图文混排、行内样式与复杂排版。',
-    btnText: '进入 mp-html 富文本功能',
-    path: '/src/sub/mpDemo/mpDemo'
+    id: 'authLogin',
+    title: '登录鉴权分包页',
+    desc: '保留的通用登录页与路由守卫重定向示例。',
+    btnText: '进入登录页',
+    path: '/src/sub/auth/login'
   },
   {
-    id: 'zpaging',
-    title: 'z-paging-x 原生分页',
-    desc: '演示 120Hz 极速列表、原生阻尼下拉刷新与高性能复用加载。',
-    btnText: '进入 z-paging-x 原生分页功能',
-    path: '/src/sub/zpagingFunctionDemo/zpagingFunctionDemo'
-  },
-  {
-    id: 'nestedScroll',
-    title: 'NestedScroll 嵌套滚动',
-    desc: '自研原生手势联通与平滑衔接，彻底消除双重滚动冲突。',
-    btnText: '进入 NestedScroll 嵌套滚动功能',
-    path: '/src/sub/nestedScrollFunctionDemo/nestedScrollFunctionDemo'
-  },
-  {
-    id: 'xtfCharts',
-    title: 'XTF-Charts 原生图表',
-    desc: '基于 Canvas 2D 零依赖跨端渲染，支持折线、柱状、环形饼图、雷达与仪表盘。',
-    btnText: '进入 XTF-Charts 图表功能',
-    path: '/src/sub/chartsFunctionDemo/chartsFunctionDemo'
-  },
-  {
-    id: 'echarts',
-    title: 'ECharts 跨端图表',
-    desc: '基于 e-chart 组件，演示折线图、柱状图、饼图动态切换与交互。',
-    btnText: '进入 ECharts 跨端图表功能',
-    path: '/src/sub/echartsFunctionDemo/echartsFunctionDemo'
-  },
-  {
-    id: 'signature',
-    title: 'lime-signature 签名板',
-    desc: '演示平滑笔迹书写、画笔粗细与颜色调节、撤销重做与图片保存。',
-    btnText: '进入 lime-signature 签名板功能',
-    path: '/src/sub/signatureFunctionDemo/signatureFunctionDemo'
-  },
-  {
-    id: 'rxjs',
-    title: 'RxJS 响应式流',
-    desc: 'UTS 自研 rxjs-bestX，演示防抖节流、流式接收与订阅管理。',
-    btnText: '进入 RxJS 响应式流功能',
-    path: '/src/sub/rxjsFunctionDemo/rxjsFunctionDemo'
-  },
-  {
-    id: 'device',
-    title: '原生设备与系统能力',
-    desc: '演示拨号分享、文件文档预览、触感震动、键盘避让与相机扫码。',
-    btnText: '进入原生设备与系统能力功能',
-    path: '/src/sub/deviceFunctionDemo/deviceFunctionDemo'
-  },
-  {
-    id: 'limeShared',
-    title: 'lime-shared 工具函数',
-    desc: '演示浮点精度、序列生成、唯一标识、数组去重切片、路径取值、命名转换、深比较与防抖随机数。',
-    btnText: '进入 lime-shared 工具函数功能',
-    path: '/src/sub/limeSharedFunctionDemo/limeSharedFunctionDemo'
-  },
-  {
-    id: 'limeUse',
-    title: 'lime-use 组合式函数',
-    desc: '演示 useCountDown、useCodeTimer、useTimeout 与 useZIndex 四个常用组合式函数。',
-    btnText: '进入 lime-use 组合式函数功能',
-    path: '/src/sub/limeUseFunctionDemo/limeUseFunctionDemo'
-  },
-  {
-    id: 'limeColor',
-    title: 'lime-color 颜色工具',
-    desc: '演示颜色格式互转、亮度饱和度调整、配色方案生成与 Ant Design 主题色阶。',
-    btnText: '进入 lime-color 颜色工具功能',
-    path: '/src/sub/limeColorFunctionDemo/limeColorFunctionDemo'
-  },
-  {
-    id: 'bignumber',
-    title: 'BigNumber 大数据运算',
-    desc: '演示任意精度加减乘除、浮点误差对照、除法精度、幂与开方、比较判定、进制转换与九种舍入模式。',
-    btnText: '进入 BigNumber 大数据运算功能',
-    path: '/src/sub/bignumberFunctionDemo/bignumberFunctionDemo'
-  },
-  {
-    id: 'crypto',
-    title: 'Crypto 加密解密',
-    desc: '演示 Base64、MD5、SHA-256、HMAC、AES 与 DES 常用加解密套件。',
-    btnText: '进入 Crypto 加密解密功能',
-    path: '/src/sub/cryptoFunctionDemo/cryptoFunctionDemo'
-  },
-  {
-    id: 'time',
-    title: 'Time 时间日期操作',
-    desc: '基于 lime-dayuts，演示时间格式化、增减计算、相对时间与时间戳转换。',
-    btnText: '进入 Time 时间日期操作功能',
-    path: '/src/sub/timeFunctionDemo/timeFunctionDemo'
+    id: 'privacy',
+    title: '隐私协议合规页',
+    desc: '保留的 App 启动隐私合规闸门与协议展示页。',
+    btnText: '进入隐私协议页',
+    path: '/src/sub/privacy/privacy'
   },
   {
     id: 'webview',
-    title: 'WebView 双向通讯',
-    desc: '演示网页容器内嵌、postMessage 跨端消息收发与 evalJS 动态交互。',
-    btnText: '进入 WebView 双向通讯功能',
-    path: '/src/sub/webviewFunctionDemo/webviewFunctionDemo'
+    title: 'WebView 容器页',
+    desc: '保留的跨端外链网页承载分包页。',
+    btnText: '进入 WebView 页',
+    path: '/src/sub/webview/webview'
+  },
+  {
+    id: 'capabilities',
+    title: '模板核心能力示例',
+    desc: '汇总弹窗、Pinia 状态管理、API 请求与本地持久化示例。',
+    btnText: '进入核心能力示例',
+    path: '/src/sub/examples/capabilities'
   }
 ];
 

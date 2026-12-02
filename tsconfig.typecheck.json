@@ -4,6 +4,7 @@
     "src/**/*.ts",
     "src/**/*.uts",
     "src/**/*.uvue",
-    "src/**/*.vue"
+    "src/**/*.vue",
+    "uni_modules/wot-ui-x/global.d.ts"
   ]
 }

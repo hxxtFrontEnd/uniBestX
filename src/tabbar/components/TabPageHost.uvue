@@ -1,3 +1,11 @@
+<script setup lang="ts">
+import { useTabbar } from '@/src/tabbar/index.ts';
+import TabViews from './TabViews.uvue';
+import Tabbar from '@/src/tabbar/tabbar.uvue';
+
+const { isSinglePageTabbar } = useTabbar();
+</script>
+
 <template>
   <view
     class="tab-page-host"
@@ -20,14 +28,6 @@
     </template>
   </view>
 </template>
-
-<script setup lang="uts">
-import { useTabbar } from '@/src/tabbar/index.uts';
-import TabViews from './TabViews.uvue';
-import Tabbar from '@/src/tabbar/tabbar.uvue';
-
-const { isSinglePageTabbar } = useTabbar();
-</script>
 
 <style scoped>
 .tab-page-host {

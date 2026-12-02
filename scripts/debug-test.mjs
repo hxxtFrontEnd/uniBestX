@@ -16,8 +16,8 @@ if (
   rawArg
   && (rawArg.endsWith('.test.ts')
     || rawArg.endsWith('.spec.ts')
-    || rawArg.endsWith('.test.uts')
-    || rawArg.endsWith('.spec.uts'))
+    || rawArg.endsWith('.test.ts')
+    || rawArg.endsWith('.spec.ts'))
 ) {
   const fullPath = path.resolve(rootDir, rawArg);
   if (fs.existsSync(fullPath)) {

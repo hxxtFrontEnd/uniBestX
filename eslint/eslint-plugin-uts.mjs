@@ -1081,7 +1081,7 @@ export const pluginUts = {
               return;
 
             // easycom 库前缀组件跳过
-            if (/^(?:uni|up|u|lime|[le]|iRainna|z-paging)-/i.test(rawName))
+            if (/^(?:uni|up|u|wd|lime|[le]|iRainna|z-paging)-/i.test(rawName))
               return;
 
             // 已定义/已导入组件跳过
@@ -1197,7 +1197,7 @@ export const pluginUts = {
             let sm = exportStarRegex.exec(content);
             while (sm !== null) {
               const targetRel = path.normalize(path.join(path.dirname(relPath), sm[1]));
-              for (const ext of ['', '.uts', '.ts', '/index.uts', '/index.ts']) {
+              for (const ext of ['', '.uts', '.ts', '/index.ts', '/index.ts']) {
                 const cand = targetRel + ext;
                 const candFull = path.join(projectRoot, cand);
                 if (fs.existsSync(candFull) && !fs.statSync(candFull).isDirectory()) {
@@ -1210,17 +1210,17 @@ export const pluginUts = {
           }
 
           // 核心公共门面
-          parseExports('src/tabbar/index.uts');
-          parseExports('src/store/index.uts');
-          parseExports('src/router/index.uts');
-          parseExports('src/http/request.uts');
+          parseExports('src/tabbar/index.ts');
+          parseExports('src/store/index.ts');
+          parseExports('src/router/index.ts');
+          parseExports('src/http/request.ts');
 
           // src/utils 各模块
           const utilsDir = path.join(projectRoot, 'src/utils');
           if (fs.existsSync(utilsDir)) {
             try {
               for (const sub of fs.readdirSync(utilsDir)) {
-                const idxFile = path.join(utilsDir, sub, 'index.uts');
+                const idxFile = path.join(utilsDir, sub, 'index.ts');
                 if (fs.existsSync(idxFile)) {
                   parseExports(path.relative(projectRoot, idxFile));
                 }

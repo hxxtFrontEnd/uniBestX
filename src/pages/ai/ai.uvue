@@ -1,6 +1,6 @@
-<script setup lang="uts">
-import { safeAreaInsets } from '@/src/utils/systemInfo/index.uts';
-import { useTabPage, useTabPageShell } from '@/src/tabbar/index.uts';
+<script setup lang="ts">
+import { safeAreaInsets } from '@/src/utils/systemInfo/index.ts';
+import { useTabPage, useTabPageShell } from '@/src/tabbar/index.ts';
 
 definePage({
   layout: 'navbar',

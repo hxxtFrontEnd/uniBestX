@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { curIdx, getTabbarHostPage, setCurIdx } from '@/src/tabbar/core/state.uts';
-import { customTabbarConfig } from '@/src/tabbar/adapters/config.uts';
-import { readTabPageQuery, resetTabPageQueries, setTabPageUrl } from '@/src/tabbar/core/tab-page.uts';
-import { switchTabbar } from '@/src/tabbar/core/navigate.uts';
-import type { TabNavigationContext, TabNavigationNext } from '@/src/tabbar/core/tab-navigation.uts';
-import { registerTabNavigationGuard } from '@/src/tabbar/core/tab-navigation.uts';
-import { isSinglePageTabbar, selectedTabbarStrategy, TABBAR_STRATEGY_MAP } from '@/src/tabbar/core/strategy.uts';
-import { router } from '@/src/router/index.uts';
+import { curIdx, getTabbarHostPage, setCurIdx } from '@/src/tabbar/core/state.ts';
+import { customTabbarConfig } from '@/src/tabbar/adapters/config.ts';
+import { readTabPageQuery, resetTabPageQueries, setTabPageUrl } from '@/src/tabbar/core/tab-page.ts';
+import { switchTabbar } from '@/src/tabbar/core/navigate.ts';
+import type { TabNavigationContext, TabNavigationNext } from '@/src/tabbar/core/tab-navigation.ts';
+import { registerTabNavigationGuard } from '@/src/tabbar/core/tab-navigation.ts';
+import { isSinglePageTabbar, selectedTabbarStrategy, TABBAR_STRATEGY_MAP } from '@/src/tabbar/core/strategy.ts';
+import { router } from '@/src/router/index.ts';
 import { applyRouteFromUrl, routeState } from '@/uni_modules/route-bestX/index.uts';
 
 describe('switchTabbar', () => {

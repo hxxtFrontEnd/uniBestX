@@ -1,41 +1,7 @@
-<template>
-  <!-- Default 页面通用布局根容器（无自定义导航栏，由页面或原生系统导航接管，内嵌滚动与下拉刷新容器） -->
-  <view :class="rootClass" :style="rootStyle">
-    <!-- 当开启自定义下拉刷新时（原生未开启且当前布局开启） -->
-    <scroll-view
-      v-if="useCustomRefresher"
-      :direction="pageScrollDirection"
-      class="default-scroll-view"
-      :refresher-enabled="isRefresherEnabled"
-      :refresher-triggered="isTriggered"
-      :refresher-background="refresherBackground"
-      :lower-threshold="50"
-      @refresherrefresh="handleRefresherRefresh"
-      @refresherrestore="handleRefresherRestore"
-      @scroll="handleScroll"
-      @scrolltolower="handleScrollToLower"
-    >
-      <slot />
-    </scroll-view>
-
-    <!-- 未开启自定义下拉刷新时（包含开启原生下拉刷新时）：渲染普通滚动容器 -->
-    <scroll-view
-      v-else
-      class="default-scroll-view"
-      :direction="pageScrollDirection"
-      :lower-threshold="50"
-      @scroll="handleScroll"
-      @scrolltolower="handleScrollToLower"
-    >
-      <slot />
-    </scroll-view>
-  </view>
-</template>
-
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
-import { isPageRefresherDisabled, isPageScrollDisabled, refresherBackground } from '@/src/layouts/navbar/utils/index.uts';
-import { updateSystemInfo } from '@/src/utils/systemInfo/index.uts';
+import { isPageRefresherDisabled, isPageScrollDisabled, refresherBackground } from '@/src/layouts/navbar/utils/index.ts';
+import { updateSystemInfo } from '@/src/utils/systemInfo/index.ts';
 
 /**
  * 布局属性定义（由 uni-layouts-plugin 编译时自动从页面 definePage 或 pages.json 提取传入）
@@ -209,6 +175,40 @@ const useCustomRefresher = computed((): boolean => {
   return props.enablePullDownRefresh;
 });
 </script>
+
+<template>
+  <!-- Default 页面通用布局根容器（无自定义导航栏，由页面或原生系统导航接管，内嵌滚动与下拉刷新容器） -->
+  <view :class="rootClass" :style="rootStyle">
+    <!-- 当开启自定义下拉刷新时（原生未开启且当前布局开启） -->
+    <scroll-view
+      v-if="useCustomRefresher"
+      :direction="pageScrollDirection"
+      class="default-scroll-view"
+      :refresher-enabled="isRefresherEnabled"
+      :refresher-triggered="isTriggered"
+      :refresher-background="refresherBackground"
+      :lower-threshold="50"
+      @refresherrefresh="handleRefresherRefresh"
+      @refresherrestore="handleRefresherRestore"
+      @scroll="handleScroll"
+      @scrolltolower="handleScrollToLower"
+    >
+      <slot />
+    </scroll-view>
+
+    <!-- 未开启自定义下拉刷新时（包含开启原生下拉刷新时）：渲染普通滚动容器 -->
+    <scroll-view
+      v-else
+      class="default-scroll-view"
+      :direction="pageScrollDirection"
+      :lower-threshold="50"
+      @scroll="handleScroll"
+      @scrolltolower="handleScrollToLower"
+    >
+      <slot />
+    </scroll-view>
+  </view>
+</template>
 
 <style lang="scss" scoped>
 .default-layout {

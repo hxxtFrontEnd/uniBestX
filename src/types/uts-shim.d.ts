@@ -7,7 +7,7 @@
 // 配合 tsconfig 的 `allowArbitraryExtensions` 让 TS 能解析这些 .uts 模块。
 //
 // 该机制已按决策整体移除（连同生成脚本与 CI 校验步骤），于是 `.ts` / 测试里
-// `import ... from 'xxx.uts'` 会一律报 TS2307「Cannot find module」。
+// `import ... from 'xxx.ts'` 会一律报 TS2307「Cannot find module」。
 // 下面这条通配声明负责恢复「模块可解析」这一最低前提。
 //
 // 【代价（已知并接受）】
@@ -22,4 +22,4 @@
 // 否则 `declare module` 会被当作模块增强而失效。
 // ==========================================
 
-declare module '*.uts';
+declare module '*.ts';

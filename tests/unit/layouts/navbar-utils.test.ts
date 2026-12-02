@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   setNavbarRuntimeActive,
   stopNavbarPullDownRefresh
-} from '@/src/layouts/navbar/utils/index.uts';
+} from '@/src/layouts/navbar/utils/index.ts';
 
 describe('stopNavbarPullDownRefresh', () => {
   const uniMock = (globalThis as any).uni;

@@ -1,10 +1,10 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed } from 'vue';
 import { isMpAlipay } from '@/src/config/env/platform.uts';
-import { NAVBAR_CONTENT_HEIGHT, safeAreaInsets, systemInfo } from '@/src/utils/systemInfo/index.uts';
-import { useThemeStore } from '@/src/store/index.uts';
-import { getThemeTokens } from '@/src/theme/index.uts';
-import type { ThemeTokens } from '@/src/theme/index.uts';
+import { NAVBAR_CONTENT_HEIGHT, safeAreaInsets, systemInfo } from '@/src/utils/systemInfo/index.ts';
+import { useThemeStore } from '@/src/store/index.ts';
+import { getThemeTokens } from '@/src/theme/index.ts';
+import type { ThemeTokens } from '@/src/theme/index.ts';
 import { useRouter } from '@/uni_modules/route-bestX/index.uts';
 
 // 定义组件参数类型

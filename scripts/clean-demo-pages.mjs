@@ -256,7 +256,7 @@ function stripUnusedDemoRouter(content) {
     return content;
   }
   return content
-    .replace(/^import \{ useRouter \} from '@\/uni_modules\/route-bestX\/index\.uts';\r?\n/m, '')
+    .replace(/^import \{ useRouter \} from '@\/uni_modules\/route-bestX\/index\.ts';\r?\n/m, '')
     .replace(/^[ \t]*const router = useRouter\(\);\r?\n(?:[ \t]*\r?\n)?/m, '');
 }
 

@@ -21,7 +21,7 @@ function createFixtureProject(): FixtureProject {
   fs.mkdirSync(path.join(root, 'src/pages/function'), { recursive: true });
 
   fs.writeFileSync(path.join(root, 'pages.json'), JSON.stringify({ pages: [] }), 'utf-8');
-  fs.writeFileSync(path.join(root, 'src/tabbar/config.uts'), `
+  fs.writeFileSync(path.join(root, 'src/tabbar/config.ts'), `
 export const customTabbarConfig = {
   list: [
     { pagePath: 'src/pages/index/index' },
@@ -33,7 +33,7 @@ export const customTabbarConfig = {
   fs.writeFileSync(path.join(root, 'src/pages/index/index.uvue'), '<template><view /></template>', 'utf-8');
   fs.writeFileSync(path.join(root, 'src/pages/basic/basic.uvue'), '<template><view /></template>', 'utf-8');
   fs.writeFileSync(path.join(root, 'src/pages/function/function.uvue'), `
-<script setup lang="uts">
+<script setup lang="ts">
 definePage((options) => {
   const { platform } = options
   return {
@@ -122,7 +122,7 @@ describe('generateTabViews', () => {
 describe('scaffoldMissingTabPages', () => {
   it('creates a missing tab page with pageName and tabType substitutions', () => {
     const project = createFixtureProject();
-    fs.writeFileSync(path.join(project.root, 'src/tabbar/config.uts'), `
+    fs.writeFileSync(path.join(project.root, 'src/tabbar/config.ts'), `
 export const customTabbarConfig = {
   list: [
     { tabType: 'index', text: 'tabbar.home', pagePath: 'src/pages/index/index' },
@@ -154,7 +154,7 @@ export const customTabbarConfig = {
     const meFile = path.join(project.root, 'src/pages/me/me.uvue');
     fs.mkdirSync(path.dirname(meFile), { recursive: true });
     fs.writeFileSync(meFile, '<template><view>已有页面</view></template>', 'utf-8');
-    fs.writeFileSync(path.join(project.root, 'src/tabbar/config.uts'), `
+    fs.writeFileSync(path.join(project.root, 'src/tabbar/config.ts'), `
 export const customTabbarConfig = {
   list: [{ tabType: 'me', text: 'tabbar.me', pagePath: 'src/pages/me/me' }]
 }
@@ -166,7 +166,7 @@ export const customTabbarConfig = {
 
   it('never deletes a page when its tab item is removed from config', () => {
     const project = createFixtureProject();
-    const configFile = path.join(project.root, 'src/tabbar/config.uts');
+    const configFile = path.join(project.root, 'src/tabbar/config.ts');
     fs.writeFileSync(configFile, `
 export const customTabbarConfig = {
   list: [{ tabType: 'me', text: 'tabbar.me', pagePath: 'src/pages/me/me' }]

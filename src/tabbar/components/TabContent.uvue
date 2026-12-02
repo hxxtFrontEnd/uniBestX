@@ -7,9 +7,9 @@
   3. 负责当前激活 Tab 的顶部导航栏标题（多语言 $t 同步）与状态栏显隐联动；
   4. 实现全端保活机制（移出视口 + visibility），并解决微信小程序与原生端切 Tab 时下拉刷新卡死问题。
 -->
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, onMounted, onUnmounted, provide, ref, watch } from 'vue';
-import { useTabbar, useTabbarI18n, useTabbarPage, useTabbarTheme } from '@/src/tabbar/index.uts';
+import { useTabbar, useTabbarI18n, useTabbarPage, useTabbarTheme } from '@/src/tabbar/index.ts';
 import TabbarPlaceholder from './TabbarPlaceholder.uvue';
 import { isMpAlipay } from '@/src/tabbar/adapters/platform.uts';
 import {
@@ -19,7 +19,7 @@ import {
   setTabbarHideStatusBar,
   setTabbarShowBack,
   stopNavbarPullDownRefresh
-} from '@/src/tabbar/adapters/navbar.uts';
+} from '@/src/tabbar/adapters/navbar.ts';
 
 // ==========================================
 // 1. 组件 Props 属性定义

@@ -541,7 +541,7 @@ export function uniLayoutsPlugin(options: UniLayoutsOptions = {}) {
         cleanCode = cleanCode.replace(scriptSetupRegex, match => match + importStatement);
       }
       else {
-        cleanCode = `${cleanCode}\n<script setup lang="uts">${importStatement}\n</script>\n`;
+        cleanCode = `${cleanCode}\n<script setup lang="ts">${importStatement}\n</script>\n`;
       }
 
       return {

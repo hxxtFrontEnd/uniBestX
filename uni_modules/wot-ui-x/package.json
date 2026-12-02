@@ -1,0 +1,67 @@
+{
+  "id": "wot-ui-x",
+  "name": "@wot-ui/x",
+  "displayName": "Wot UI X",
+  "version": "2.5.0",
+  "description": "uni-app x 蒸汽模式组件库，提供 102 个组件，支持主题定制、暗黑模式和国际化。",
+  "license": "MIT",
+  "keywords": [
+    "wot-ui",
+    "uni-app-x",
+    "vue3",
+    "vapor"
+  ],
+  "main": "index.ts",
+  "types": "index.ts",
+  "repository": "https://github.com/wot-ui/wot-ui",
+  "engines": {
+    "HBuilderX": "^5.31.0",
+    "uni-app": "",
+    "uni-app-x": "^5.31"
+  },
+  "dcloudext": {
+    "type": "component-vue",
+    "sale": { "regular": { "price": "0.00" }, "sourcecode": { "price": "0.00" } },
+    "declaration": {
+      "ads": "无",
+      "data": "插件不采集任何数据",
+      "permissions": "无"
+    },
+    "contact": {
+      "qq": ""
+    },
+    "npmurl": "https://www.npmjs.com/package/@wot-ui/x",
+    "vapor": "√",
+    "darkmode": "√",
+    "i18n": "√",
+    "widescreen": "-"
+  },
+  "uni_modules": {
+    "dependencies": [],
+    "encrypt": [],
+    "platforms": {
+      "client": {
+        "uni-app": {},
+        "uni-app-x": {
+          "web": {
+            "chrome": "√",
+            "safari": "√"
+          },
+          "app": {
+            "android": "√",
+            "ios": "√",
+            "harmony": "√"
+          },
+          "mp": {
+            "weixin": "√"
+          }
+        }
+      },
+      "cloud": {
+        "aliyun": "-",
+        "tcb": "-",
+        "alipay": "-"
+      }
+    }
+  }
+}

@@ -1,0 +1,221 @@
+import { onUnmounted, watch } from 'vue';
+import type { CustomTabBarItem, CustomTabBarItemBadge, TabBarConfig } from './types.ts';
+import { customTabbarConfig } from '../adapters/config.ts';
+import { cleanPath, getCurrentPath, isSamePath } from './path.ts';
+import { registerFullTabbarListGetter, resolveTabIndex, resolveTabIndexByKey } from './tab-key.ts';
+import { isSinglePageTabbar } from './strategy.ts';
+
+/** 组合 list 与 midButton 供自定义 TabBar 渲染（自动将 midButton 插入居中位置，核心状态） */
+function buildFullTabbarList(config: TabBarConfig): CustomTabBarItem[] {
+  const result: CustomTabBarItem[] = [];
+  const list = config.list;
+  const mid = config.midButton;
+  if (mid != null) {
+    const midItem: CustomTabBarItem = {
+      text: mid.text ?? 'AI',
+      pagePath: mid.pagePath ?? '',
+      iconType: mid.iconType ?? 'icon',
+      icon: mid.icon ?? 'chatboxes',
+      iconActive: mid.iconActive ?? 'chatboxes-filled',
+      iconPath: mid.iconPath ?? '',
+      selectedIconPath: mid.selectedIconPath ?? '',
+      badge: mid.badge ?? null,
+      isBulge: mid.isBulge ?? true,
+      isFill: mid.isFill ?? false
+    };
+    const half = Math.floor(list.length / 2);
+    for (let i = 0; i < list.length; i++) {
+      if (i == half) {
+        result.push(midItem);
+      }
+      result.push(list[i]);
+    }
+    if (half >= list.length) {
+      result.push(midItem);
+    }
+  }
+  else {
+    for (let i = 0; i < list.length; i++) {
+      result.push(list[i]);
+    }
+  }
+  return result;
+}
+
+/** 完整 TabBar 列表（含中间鼓包项），仅本文件内部使用 */
+const customTabbarList: CustomTabBarItem[] = buildFullTabbarList(customTabbarConfig);
+
+// 把完整列表暴露给 tab-key.uts，用于把业务标识（type）解析为 curIdx 下标
+registerFullTabbarListGetter((): CustomTabBarItem[] | null => customTabbarList);
+
+/**
+ * tabbar 响应式列表（统一加前导 /）
+ */
+function normalizeList(): CustomTabBarItem[] {
+  const result: CustomTabBarItem[] = [];
+  for (let i = 0; i < customTabbarList.length; i++) {
+    const item = customTabbarList[i];
+    result.push({
+      text: item.text,
+      pagePath: item.pagePath.startsWith('/') ? item.pagePath : `/${item.pagePath}`,
+      iconType: item.iconType,
+      icon: item.icon,
+      iconActive: item.iconActive,
+      iconPath: item.iconPath,
+      selectedIconPath: item.selectedIconPath,
+      badge: item.badge,
+      isBulge: item.isBulge,
+      isFill: item.isFill ?? false
+    });
+  }
+  return result;
+}
+
+export const tabbarList: CustomTabBarItem[] = reactive(normalizeList());
+
+/**
+ * 当前选中的 tab 索引（持久化到 storage）
+ */
+export const curIdx = ref(0);
+
+/**
+ * 获取模式 4 宿主页面的绝对路径
+ * 优先级：customTabbarConfig.hostPage -> tabbarList[0].pagePath -> '/src/pages/index/index'
+ */
+export function getTabbarHostPage(): string {
+  const customHost = customTabbarConfig.hostPage;
+  if (customHost != null && customHost != '') {
+    return customHost.startsWith('/') ? customHost : `/${customHost}`;
+  }
+  if (tabbarList.length > 0) {
+    const first = tabbarList[0].pagePath;
+    if (first != '') {
+      return first.startsWith('/') ? first : `/${first}`;
+    }
+  }
+  return '/src/pages/index/index';
+}
+
+/**
+ * 当前激活 Tab 的自定义标题（单页 TabBar 模式下由激活的 TabContent 响应式更新，供宿主 Navbar 联动）
+ */
+export const activeTabTitle = ref('');
+
+/**
+ * 设置当前索引并持久化
+ * @param idx 目标 Tab 下标，**从 0 开始、对应含 midButton 的完整列表位置**；
+ *            只赋值并写入 storage，**不触发路由跳转** —— 要跳转请配合 `switchTabbar(url)`
+ */
+export function setCurIdx(idx: number): void {
+  curIdx.value = idx;
+  uni.setStorageSync('app-tabbar-index', idx);
+}
+
+/**
+ * 按 Tab 标识（config.uts 中该项的 `tabType`，如 'index' / 'me'）设置当前索引并持久化
+ *
+ * 相比写死的数字下标，它不随 list 顺序调整（增删 Tab、加 midButton 插位）而失效。
+ * 标识无法解析时不做任何改动，仅输出告警。
+ *
+ * @param key Tab 业务标识（也兼容数字下标的字符串形式与 pagePath）
+ */
+export function setCurIdxByKey(key: string): void {
+  const index: number = resolveTabIndexByKey(key);
+  if (index < 0) {
+    console.warn(`[tabbar] setCurIdxByKey 无法解析 Tab 标识「${key}」，请检查 config.uts 中该项的 tabType 字段`);
+    return;
+  }
+  setCurIdx(index);
+}
+
+/**
+ * 设置某项的 badge
+ * @param idx 目标 Tab 下标；**越界时静默忽略**（函数体只做 `length > idx` 校验，不抛错）
+ * @param badge 角标内容：数字 = 显示红点数字，字符串 `'dot'` = 只显示小圆点不带数字
+ */
+export function setTabbarItemBadge(idx: number, badge: CustomTabBarItemBadge): void {
+  if (tabbarList.length > idx) {
+    tabbarList[idx].badge = badge;
+  }
+}
+
+/**
+ * 根据给定的页面路径手动同步索引
+ * @param path 页面路径，**带不带前导斜杠都可以**（内部先 `cleanPath` 规范化再与 pagePath 比对）；
+ *             未命中任何 Tab 时**保持当前索引不变**，因此在非 tabbar 页面调用是安全的空操作
+ */
+export function setCurIdxByPath(path: string): void {
+  const targetPath = cleanPath(path);
+  for (let i = 0; i < tabbarList.length; i++) {
+    if (isSamePath(tabbarList[i].pagePath, targetPath)) {
+      setCurIdx(i);
+      break;
+    }
+  }
+}
+
+/**
+ * 根据当前页面路径自动同步索引。
+ *
+ * 模式 4 的页面栈顶始终是宿主页（如首页），不能据此推断当前激活的是哪个 Tab；
+ * 若继续同步，会把入口深链或懒加载 Tab 的 curIdx 错误重置回宿主页对应的下标。
+ */
+export function syncCurIdxByCurrentPage(): void {
+  if (isSinglePageTabbar) {
+    return;
+  }
+  const currentPath = getCurrentPath();
+  if (currentPath.length == 0) {
+    return;
+  }
+  setCurIdxByPath(currentPath);
+}
+
+/**
+ * 判断是否是 tabbar 页面
+ * @param path 页面路径，同样允许省略前导斜杠，查询串（`?a=1`）会先被 `cleanPath` 剥掉；
+ *             与 tabbarList 的 pagePath 做**全路径**比对（不是子串包含）
+ */
+export function isPageTabbar(path: string): boolean {
+  const targetPath = cleanPath(path);
+  for (let i = 0; i < tabbarList.length; i++) {
+    if (isSamePath(tabbarList[i].pagePath, targetPath)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * 监听指定 Tab 激活显示（当单页面模式切换到该 Tab 时触发，可用于刷新数据或重新请求接口）
+ * @param target Tab 标识，支持三种写法：
+ *               - 业务标识字符串（推荐）：`'index'` —— 对应 config.uts 中该项的 `tabType` 字段；
+ *               - 数字下标：`0` —— 传统写法，等价于完整列表（含 midButton）中的位置；
+ *               - 下标字符串 / pagePath：`'0'`、`'src/pages/index/index'`（兼容写法）
+ * @param callback 激活显示时的回调函数
+ * @param immediate 若首次加载时当前 Tab 正好处于激活状态，是否立即执行一次（默认 false）
+ */
+export function onTabShow(target: number | string, callback: () => void, immediate: boolean = false): void {
+  const index: number = resolveTabIndex(target);
+  if (index < 0) {
+    return;
+  }
+  if (immediate && curIdx.value == index) {
+    callback();
+  }
+  let stopWatch: (() => void) | null = null;
+  try {
+    onUnmounted(() => {
+      if (stopWatch != null) {
+        stopWatch!();
+        stopWatch = null;
+      }
+    });
+  }
+  catch { }
+  stopWatch = watch(curIdx, (newVal: number, oldVal: number) => {
+    if (newVal == index && oldVal != index) {
+      callback();
+    }
+  });
+}

@@ -1,6 +1,6 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed } from 'vue';
-import { useTabbar, useTabbarMetrics } from '@/src/tabbar/index.uts';
+import { useTabbar, useTabbarMetrics } from '@/src/tabbar/index.ts';
 
 const props = defineProps({
   /** 当前宿主页面是否属于 TabBar 页面（默认 true；在通用布局 navbar.uvue 中可动态传入 :is-tabbar-page="isTabbarPage"） */

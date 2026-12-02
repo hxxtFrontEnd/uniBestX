@@ -1,0 +1,120 @@
+import type { TabBarConfig } from './core/types.ts';
+
+/**
+ * =========================================================================
+ * 🌟 TabBar 核心对象配置（完全对齐 uni-app 官方 pages.json tabBar 节点规范）
+ * 包含 color、selectedColor、backgroundColor、borderStyle、midButton 以及 list 列表等
+ * -------------------------------------------------------------------------
+ * ⚡【自动生成 Tab 页面提示】：
+ * 当你在下方的 `list` 列表或 `midButton` 中配置新增了尚不存在的 Tab 页面时
+ * （例如新增项指定了 `pagePath: 'src/pages/ai/ai'` 但该目录与 `.uvue` 页面尚未创建），
+ * Vite 构建插件会自动检测并自动为你生成规范的 Tab 页面脚手架模板！
+ * 包含：`definePage`、`useTabPage`、`useTabPageShell` 接入与完整生命周期，
+ * 无需手动建立目录与重复手写模板代码，保存配置后即可直接运行！
+ * =========================================================================
+ */
+export const customTabbarConfig: TabBarConfig = {
+  /**
+   * 自定义 TabBar 呈现风格形态：
+   * - 'capsule': 悬浮胶囊岛屿样式
+   * - 'default': 标准贴底样式（支持中间凸起鼓包 midButton）
+   * 液态玻璃不再是独立 type，由下方 glassEffect 开关统一叠加到当前形态。
+   */
+
+  type: 'capsule',
+  color: '@tabBarColor',
+  selectedColor: '@tabBarSelectedColor',
+  backgroundColor: '@tabBarBackgroundColor',
+  borderStyle: '@tabBarBorderStyle',
+  glassEffect: true, // 是否开启液态玻璃：原生 TabBar 写入 pages.json；自定义 capsule/default 由组件层在 iOS 渲染 glass-effect-view
+  /**
+   * ⚠️ 中间鼓包按钮 (midButton)
+   * 官方原生底层跨端兼容性提示：
+   * - Web: 4.0+ (支持)
+   * - 微信小程序: ❌ 不支持
+   * - HarmonyOS 鸿蒙: ❌ 不支持
+   * - iOS(Vapor): ❌ 不支持
+   * - iOS(VDOM) / Android(VDOM): √ 支持
+   *
+   * 💡 建议：若业务必须使用鼓包立体悬浮效果且需全端（含小程序/鸿蒙）兼容，
+   * 请在 .env 中配置 VITE_TABBAR_MODE=2（自定义 TabBar 模式），组件层支持 100% 全端一致渲染。
+   * 💡 提示：若不需要 midButton，直接用行注释（//）或块注释把该属性包起来即可，插件已自动过滤注释，不会同步到 pages.json
+   */
+  // midButton: {
+  //   tabType: 'ai',
+  //   width: '50px',
+  //   height: '50px',
+  //   text: 'tabbar.ai',
+  //   pagePath: 'src/pages/ai/ai',
+  //   iconType: 'icon',
+  //   icon: 'chatboxes',
+  //   iconActive: 'chatboxes-filled',
+  //   iconPath: 'static/tabbar/AI.png',
+  //   selectedIconPath: 'static/tabbar/AI_fill.png',
+  //   iconWidth: '24px',
+  //   badge: null,
+  //   isBulge: true,
+  //   isFill: false // true 时该 midButton 页面铺满到底部（仅 capsule 形态生效）,去掉底部占位
+  // },
+  /**
+   * ⚠️ type（业务标识）
+   * 每项的 `type` 是该 Tab 的业务唯一标识，供 onTabShow / onTabPageShow 订阅：
+   *   onTabShow('index', () => { ... })
+   * 相比写数字下标，它不随 list 顺序调整（增删 Tab、加 midButton 插位）而失效。
+   * 建议保持全小写、全列表唯一；未配置时回退为 `tab-${下标}`。
+   */
+  list: [
+    {
+      tabType: 'index',
+      text: 'tabbar.home',
+      pagePath: 'src/pages/index/index',
+      iconType: 'icon',
+      icon: 'home',
+      iconActive: 'home-filled',
+      iconPath: 'static/tabbar/home.png',
+      selectedIconPath: 'static/tabbar/home_fill.png',
+      badge: null,
+      isBulge: false,
+      isFill: false // true 时该 Tab 铺满到底部（仅 capsule 形态生效）,去掉底部占位`
+    },
+    {
+      tabType: 'basic',
+      text: 'tabbar.basic',
+      pagePath: 'src/pages/basic/basic',
+      iconType: 'icon',
+      icon: 'tune',
+      iconActive: 'tune-filled',
+      iconPath: 'static/tabbar/tune.png',
+      selectedIconPath: 'static/tabbar/tune_fill.png',
+      badge: null,
+      isBulge: false,
+      isFill: false // true 时该 Tab 铺满到底部（仅 capsule 形态生效）,去掉底部占位
+    },
+    {
+      tabType: 'function',
+      text: 'tabbar.function',
+      pagePath: 'src/pages/function/function',
+      iconType: 'icon',
+      icon: 'gear',
+      iconActive: 'gear-filled',
+      iconPath: 'static/tabbar/gear.png',
+      selectedIconPath: 'static/tabbar/gear_fill.png',
+      badge: null,
+      isBulge: false,
+      isFill: false // true 时该 Tab 铺满到底部（仅 capsule 形态生效）,去掉底部占位
+    },
+    {
+      tabType: 'me',
+      text: 'tabbar.me',
+      pagePath: 'src/pages/me/me',
+      iconType: 'icon',
+      icon: 'person',
+      iconActive: 'person-filled',
+      iconPath: 'static/tabbar/people.png',
+      selectedIconPath: 'static/tabbar/people_fill.png',
+      badge: null,
+      isBulge: false,
+      isFill: false // true 时该 Tab 铺满到底部（仅 capsule 形态生效）,去掉底部占位
+    }
+  ]
+};

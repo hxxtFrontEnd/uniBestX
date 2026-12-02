@@ -1,9 +1,9 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import type { ComponentPublicInstance } from 'vue';
-import { useAppRoot } from '@/src/hooks/useAppRoot.uts';
-import { curIdx, resolveTabIndexByKey, useTabPage, useTabPageShell } from '@/src/tabbar/index.uts';
-import { onNavbarPullDownRefresh, stopNavbarPullDownRefresh } from '@/src/layouts/navbar/utils/index.uts';
+import { useAppRoot } from '@/src/hooks/useAppRoot.ts';
+import { curIdx, resolveTabIndexByKey, useTabPage, useTabPageShell } from '@/src/tabbar/index.ts';
+import { onNavbarPullDownRefresh, stopNavbarPullDownRefresh } from '@/src/layouts/navbar/utils/index.ts';
 import { useRoute, useRouter } from '@/uni_modules/route-bestX/index.uts';
 
 definePage({
@@ -125,81 +125,32 @@ type BasicDemoItem = {
 
 const demoList: Array<BasicDemoItem> = [
   {
-    id: 'modal',
-    title: '全屏弹窗与遮罩',
-    desc: '演示全屏遮罩弹窗、覆盖原生 TabBar 穿透及层级管理。',
-    btnText: '进入全屏弹窗与遮罩功能',
-    path: '/src/sub/modalBasicDemo/modalBasicDemo'
+    id: 'exampleList',
+    title: '列表页示例（list-view）',
+    desc: '演示原生列表复用渲染、类型化数据模型与路由跳转传参。',
+    btnText: '进入列表页示例',
+    path: '/src/sub/examples/list'
   },
   {
-    id: 'layout',
-    title: '页面布局骨架',
-    desc: '演示 navbar 与 default 布局下滚动容器与可用高度规范。',
-    btnText: '进入页面布局骨架功能',
-    path: '/src/sub/layoutBasicDemo/layoutBasicDemo'
+    id: 'exampleDetail',
+    title: '详情页示例（onLoad 参数）',
+    desc: '演示页面接收路由参数与 TypeScript 计算属性安全渲染。',
+    btnText: '进入详情页示例',
+    path: '/src/sub/examples/detail'
   },
   {
-    id: 'tailwindcss',
-    title: 'Tailwind CSS 样式',
-    desc: '演示 weapp-tailwindcss v4 原子化类名、动态主题与样式规范。',
-    btnText: '进入 Tailwind CSS 样式功能',
-    path: '/src/sub/tailwindcssBasicDemo/tailwindcssBasicDemo'
+    id: 'exampleForm',
+    title: '表单页示例（校验与提交）',
+    desc: '演示强类型表单数据结构、前端校验规则与请求提交反馈。',
+    btnText: '进入表单页示例',
+    path: '/src/sub/examples/form'
   },
   {
-    id: 'htmlTags',
-    title: 'HTML 标签转换与主题',
-    desc: '演示 Vite 插件编译期将 HTML 标签无损转为原生组件，及加粗、斜体、删除线与暗黑主题联动。',
-    btnText: '进入 HTML 标签转换与主题演示',
-    path: '/src/sub/htmlBasicDemo/htmlBasicDemo'
-  },
-  {
-    id: 'theme',
-    title: '主题换肤与暗黑模式',
-    desc: '演示主题主色调切换、跟随系统外观及暗黑模式实时响应。',
-    btnText: '进入主题换肤与暗黑模式功能',
-    path: '/src/sub/themeBasicDemo/themeBasicDemo'
-  },
-  {
-    id: 'router',
-    title: '路由 hooks 与路由拦截',
-    desc: '演示 useRoute / useRouter 组合式用法、导航方法、跨页传参与登录拦截。',
-    btnText: '进入路由 hooks 与路由拦截功能',
-    path: '/src/sub/routerBasicDemo/routerBasicDemo'
-  },
-  {
-    id: 'permission',
-    title: '页面与按钮权限',
-    desc: '用户信息直接返回权限结果，页面入口和操作按钮没有权限就不渲染。',
-    btnText: '进入页面与按钮权限演示',
-    path: '/src/sub/permissionDemo/permissionDemo'
-  },
-  {
-    id: 'lang',
-    title: 'i18n 多语言国际化',
-    desc: '演示基于 vue-i18n 的中英文多语言即时动态切换。',
-    btnText: '进入 i18n 多语言国际化功能',
-    path: '/src/sub/langBasicDemo/langBasicDemo'
-  },
-  {
-    id: 'font',
-    title: '字体与字号',
-    desc: '演示分包字体切换、85%–135% 字号缩放，以及 AppText 的实时响应与持久化。',
-    btnText: '进入字体与字号功能',
-    path: '/src/sub/fontBasicDemo/fontBasicDemo'
-  },
-  {
-    id: 'icon',
-    title: '通用图标库集成',
-    desc: '演示 easycom 图标库自动化导入、彩色图标与状态绑定。',
-    btnText: '进入通用图标库集成功能',
-    path: '/src/sub/iconBasicDemo/iconBasicDemo'
-  },
-  {
-    id: 'http',
-    title: 'HTTP 网络请求',
-    desc: '基于原生 uni.request 封装，包含 Mock、真实接口与文件上传。',
-    btnText: '进入 HTTP 网络请求功能',
-    path: '/src/sub/httpBasicDemo/httpBasicDemo'
+    id: 'exampleCapabilities',
+    title: '综合能力示例（弹窗/Store/API/存储）',
+    desc: '演示弹窗、Pinia Vapor 状态管理、API 请求与本地持久化能力。',
+    btnText: '进入综合能力示例',
+    path: '/src/sub/examples/capabilities'
   }
 ];
 

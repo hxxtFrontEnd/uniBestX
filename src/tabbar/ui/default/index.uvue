@@ -1,11 +1,11 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, onMounted, onUnmounted } from 'vue';
 import { isH5 } from '@/src/tabbar/adapters/platform.uts';
 import {
   useTabbar,
   useTabbarMetrics,
   useTabbarTheme
-} from '@/src/tabbar/index.uts';
+} from '@/src/tabbar/index.ts';
 import TabbarItem from './TabbarItem.uvue';
 
 /** TabBar 全局状态、配置与导航动作 */

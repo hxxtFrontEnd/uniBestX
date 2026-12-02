@@ -1,9 +1,9 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, onActivated, onDeactivated, onMounted, watch } from 'vue';
 import NavBar from '@/src/components/NavBar/NavBar.uvue';
 import TabbarPlaceholder from '@/src/tabbar/components/TabbarPlaceholder.uvue';
-import { formatNavbarTitle, isPageRefresherDisabled, isPageScrollDisabled, refresherBackground } from './utils/index.uts';
-import { activeTabTitle, curIdx, isPageTabbar, isSinglePageTabbar, tabbarList } from '@/src/tabbar/index.uts';
+import { formatNavbarTitle, isPageRefresherDisabled, isPageScrollDisabled, refresherBackground } from './utils/index.ts';
+import { activeTabTitle, curIdx, isPageTabbar, isSinglePageTabbar, tabbarList } from '@/src/tabbar/index.ts';
 import { isMpAlipay } from '@/src/config/env/platform.uts';
 import { onPageHide, onPageShow } from '@dcloudio/uni-app';
 

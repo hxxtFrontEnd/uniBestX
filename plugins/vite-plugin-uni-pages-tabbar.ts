@@ -107,7 +107,7 @@ function normalizePagePath(p: string): string {
 
 /** 正则解析 src/tabbar/config.uts，提取 tabBar 节点所需的全部字段 */
 function parseCustomTabbarConfig(projectRoot: string): ParsedTabBarConfig {
-  const configPath = path.resolve(projectRoot, 'src/tabbar/config.uts');
+  const configPath = path.resolve(projectRoot, 'src/tabbar/config.ts');
   if (!fs.existsSync(configPath)) {
     return { list: [] };
   }

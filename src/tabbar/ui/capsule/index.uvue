@@ -4,14 +4,14 @@
   作者：cq112233
   ========================================================================
 -->
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import {
   useTabbar,
   useTabbarI18n,
   useTabbarMetrics,
   useTabbarTheme
-} from '@/src/tabbar/index.uts';
+} from '@/src/tabbar/index.ts';
 
 const props = defineProps({
   /** 悬浮 TabBar 容器高度（默认 64px） */

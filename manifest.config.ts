@@ -47,7 +47,7 @@ export default defineManifestConfig({
   'versionCode': '100',
   'uni-app-x': {
     'styleIsolationVersion': '2',
-    'vapor-default-script-lang': 'uts',
+    'vapor-default-script-lang': 'ts',
     'vapor': true,
     'vapor-render-target': 'bytecode'
   },
@@ -150,19 +150,19 @@ export default defineManifestConfig({
     darkmode: true
   },
 
-  // 5. 鸿蒙（HarmonyOS）构建与证书签名配置（支持环境变量动态注入与本地默认证书）
+  // 5. 鸿蒙（HarmonyOS）构建与证书签名配置（通过环境变量动态注入，避免个人本地路径与密钥硬编码）
   'app-harmony': {
     distribute: {
-      bundleName: env.VITE_HARMONY_BUNDLE_NAME || 'com.bigScreen.qizhi',
+      bundleName: env.VITE_HARMONY_BUNDLE_NAME || 'com.example.unibestx',
       signingConfigs: {
         default: {
-          certpath: env.VITE_HARMONY_CERTPATH || '/Users/chenqi/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1785394649196.cer',
-          keyAlias: env.VITE_HARMONY_KEY_ALIAS || 'debugKey',
-          keyPassword: env.VITE_HARMONY_KEY_PASSWORD || '0000001B93BBB9B62A487A04FD8306E077C8FE542BDFD995CE951E13BEF4E7ED88666ED9C3FFE6BA2C3ED6',
-          profile: env.VITE_HARMONY_PROFILE || '/Users/chenqi/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1786603228952.p7b',
+          certpath: env.VITE_HARMONY_CERTPATH || '',
+          keyAlias: env.VITE_HARMONY_KEY_ALIAS || '',
+          keyPassword: env.VITE_HARMONY_KEY_PASSWORD || '',
+          profile: env.VITE_HARMONY_PROFILE || '',
           signAlg: 'SHA256withECDSA',
-          storeFile: env.VITE_HARMONY_STORE_FILE || '/Users/chenqi/Library/Application Support/HBuilder X/extensions/launcher/agc-certs/1785394649196.p12',
-          storePassword: env.VITE_HARMONY_STORE_PASSWORD || '0000001B93BBB9B62A487A04FD8306E077C8FE542BDFD995CE951E13BEF4E7ED88666ED9C3FFE6BA2C3ED6'
+          storeFile: env.VITE_HARMONY_STORE_FILE || '',
+          storePassword: env.VITE_HARMONY_STORE_PASSWORD || ''
         }
       }
     }

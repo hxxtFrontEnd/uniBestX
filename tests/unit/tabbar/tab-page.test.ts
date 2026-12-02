@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { curIdx, setCurIdx } from '@/src/tabbar/core/state.uts';
-import type { TabNavigationContext, TabNavigationNext } from '@/src/tabbar/core/tab-navigation.uts';
-import { registerTabNavigationGuard } from '@/src/tabbar/core/tab-navigation.uts';
+import { curIdx, setCurIdx } from '@/src/tabbar/core/state.ts';
+import type { TabNavigationContext, TabNavigationNext } from '@/src/tabbar/core/tab-navigation.ts';
+import { registerTabNavigationGuard } from '@/src/tabbar/core/tab-navigation.ts';
 import {
   activateTabPageFromHostQuery,
   readTabPageQuery,
   resetTabPageQueries,
   setTabPageUrl,
   syncTabPageHostUrl
-} from '@/src/tabbar/core/tab-page.uts';
+} from '@/src/tabbar/core/tab-page.ts';
 
 describe('tabbar virtual page route', () => {
   beforeEach(() => {

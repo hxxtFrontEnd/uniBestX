@@ -1,7 +1,7 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useThemeStore } from '@/src/store/index.uts';
-import type { IModalPayload } from '@/src/store/index.uts';
+import { useThemeStore } from '@/src/store/index.ts';
+import type { IModalPayload } from '@/src/store/index.ts';
 
 const props = defineProps({
   /** 弹窗显隐控制 */
@@ -83,6 +83,7 @@ const displayTitle = computed((): string => {
 
 const themeStore = useThemeStore();
 const isDark = computed((): boolean => themeStore.state.isDark);
+const showHeader = computed((): boolean => props.title.length > 0 || props.showClose);
 
 function handleClose(): void {
   // 命令式那条路径必须在这里收口：否则点遮罩 / ✕ / 底部按钮只会 emit 事件，
@@ -170,7 +171,7 @@ defineExpose({
         <!-- 头部插槽 / 默认标题栏 -->
         <slot name="header">
           <view
-            v-if="props.title.length > 0 || props.showClose"
+            v-if="showHeader"
             class="tabbar-modal-header"
           >
             <view class="tabbar-modal-title-wrap">
@@ -255,7 +256,7 @@ defineExpose({
       <!-- 头部插槽 / 默认标题栏 -->
       <slot name="header">
         <view
-          v-if="props.title.length > 0 || props.showClose"
+          v-if="showHeader"
           class="tabbar-modal-header"
         >
           <view class="tabbar-modal-title-wrap">

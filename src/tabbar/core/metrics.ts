@@ -1,0 +1,77 @@
+import { computed } from 'vue';
+import { safeAreaInsets, TABBAR_BASE_HEIGHT } from '../adapters/system.ts';
+import { customTabbarConfig } from '../adapters/config.ts';
+import { isSinglePageTabbar, needTabbarBottomPadding, tabbarType } from './strategy.ts';
+
+/** tabbar 白色底板高度（px），基准值来自系统适配层 */
+export const TABBAR_HEIGHT: number = TABBAR_BASE_HEIGHT;
+
+/** tabbar 容器总高度（包含鼓包突出的部分，px） */
+export const TABBAR_CONTAINER_HEIGHT: number = 80;
+
+/** 是否配置了中间鼓包按钮 */
+function resolveHasTabbarBulge(): boolean {
+  if (customTabbarConfig.midButton != null) {
+    return true;
+  }
+  const list = customTabbarConfig.list;
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].isBulge == true) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** 当前 TabBar 是否包含鼓包项 */
+export const hasTabbarBulge: boolean = resolveHasTabbarBulge();
+
+/** 安全区底部高度，从全局 systemInfo 工具中响应式读取 */
+export const safeAreaBottom = computed<number>((): number => {
+  const insets = safeAreaInsets.value;
+  if (insets != null) {
+    return insets.bottom;
+  }
+  return 0;
+});
+
+/**
+ * 占位块高度：只占 TabBar 实际交互区 50px，再加底部安全区。
+ * 鼓包按钮向上溢出由自身处理，避免外层占位覆盖页面内容并拦截点击。
+ */
+export const tabbarPlaceholderHeight = computed<number>((): number => {
+  return TABBAR_HEIGHT + safeAreaBottom.value;
+});
+
+/**
+ * 动态计算底部自定义/单页 TabBar 实际占用的真实垫高（px，响应式自适应 TabBar 风格、鼓包及机型安全区）
+ * - 若无需垫高（模式 0 无TabBar 或模式 1 原生TabBar）：返回 0
+ * - 胶囊形态 (capsule)：胶囊高度 64 + 底部偏移 12 + 底部安全区 safeAreaBottom（+ 4px 微小缓冲间距）
+ * - 标准底座形态 (default)：若有鼓包/midButton 为 80 + safeAreaBottom，普通为 50 + safeAreaBottom
+ */
+export const tabbarBottomPaddingHeight = computed<number>((): number => {
+  if (!needTabbarBottomPadding) {
+    return 0;
+  }
+  const safeBottom = safeAreaBottom.value;
+  // 胶囊悬浮岛样式（可叠加 glassEffect）默认高度 64 + 底部偏移 12 + 安全区 + 4px 缓冲间距
+  if (tabbarType == 'capsule') {
+    return 64 + 12 + safeBottom + 4;
+  }
+  // 单页 TabBar（模式 4）：TabBar 始终作为固定浮层，滚动内容内部统一预留 80px。
+  // 这样 App / H5 不再分别依赖「文档流占位」和「内容内边距」两套机制，位置保持一致。
+  if (isSinglePageTabbar) {
+    const baseH = hasTabbarBulge ? TABBAR_CONTAINER_HEIGHT : TABBAR_HEIGHT;
+    return baseH + safeBottom;
+  }
+  // 非 H5 端（App / 小程序）：标准贴底底座 (default) 自身已作为普通文档流元素（tabbar-placeholder）
+  // 占据高度，滚动容器天然位于 TabBar 上方，内部无需重复垫高，保持 0 避免底部空白。
+  // H5 端：DefaultTabbar 启用了 position: absolute 脱离文档流，需在滚动容器内部垫高。
+  // ⚠️ 条件编译段内只赋值、最后统一 return（理由见 `src/config/env/env.uts` 的 isVaporMode()）
+  let padding = 0;
+  // #ifdef H5
+  const baseH = hasTabbarBulge ? TABBAR_CONTAINER_HEIGHT : TABBAR_HEIGHT;
+  padding = baseH + safeBottom;
+  // #endif
+  return padding;
+});

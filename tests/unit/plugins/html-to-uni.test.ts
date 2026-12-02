@@ -17,7 +17,7 @@ describe('htmlToUniPlugin', () => {
     </b>
   </TabPageHost>
 </template>
-<script setup lang="uts">
+<script setup lang="ts">
 const div = 'div';
 </script>
 <style>

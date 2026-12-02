@@ -1,6 +1,6 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed } from 'vue';
-import { useFontStore } from '@/src/store/index.uts';
+import { useFontStore } from '@/src/store/index.ts';
 
 /** 字体排版预设 */
 type AppTextVariantStyle = {

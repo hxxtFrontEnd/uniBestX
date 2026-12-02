@@ -57,7 +57,7 @@ const ROOT_PROP_KEYS: string[] = [
   'isTabbar'
 ];
 
-const TABBAR_CONFIG_FILE = 'src/tabbar/config.uts';
+const TABBAR_CONFIG_FILE = 'src/tabbar/config.ts';
 
 /**
  * 根据页面参数生成传给包裹组件的 props 属性字符串。
@@ -400,7 +400,7 @@ export function uniRootX(options: UniRootXOptions = {}): Plugin {
         });
       }
       else {
-        newCode = `${newCode}\n<script setup lang="uts">\n${importStatement}\n</script>\n`;
+        newCode = `${newCode}\n<script setup lang="ts">\n${importStatement}\n</script>\n`;
       }
 
       return {

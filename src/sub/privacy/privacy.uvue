@@ -1,4 +1,4 @@
-<script setup lang="uts">
+<script setup lang="ts">
 /* eslint-disable dot-notation */
 /**
  * 隐私合规页（src/sub/privacy/privacy.uvue）
@@ -9,10 +9,10 @@
  *    按钮为「同意并继续」，且不展示拒绝按钮，避免把老用户挡在门外
  */
 import { computed, ref } from 'vue';
-import { fetchPrivacyContentApi } from '@/src/api/privacy/privacy.uts';
-import type { PrivacyContent } from '@/src/api/privacy/privacy.uts';
-import { getAppTitle, MODE_RECONFIRM, privacyConfig, setPrivacyAgreed } from '@/src/config/index.uts';
-import { toast } from '@/src/utils/toast/index.uts';
+import { fetchPrivacyContentApi } from '@/src/api/privacy/privacy.ts';
+import type { PrivacyContent } from '@/src/api/privacy/privacy.ts';
+import { getAppTitle, MODE_RECONFIRM, privacyConfig, setPrivacyAgreed } from '@/src/config/index.ts';
+import { toast } from '@/src/utils/toast/index.ts';
 import { useRouter } from '@/uni_modules/route-bestX/index.uts';
 
 const router = useRouter();

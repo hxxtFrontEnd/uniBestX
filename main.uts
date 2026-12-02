@@ -1,9 +1,11 @@
 import App from './App.uvue'; // 导入应用根组件 App.uvue
 import { createSSRApp } from 'vue'; // 导入 Vue 的 SSR 应用创建方法
-import pinia from './src/store/index.uts'; // 导入 Pinia 状态管理实例（在 App-Android 平台上强制进行顶层定义约束）
-import i18n from './src/i18n/index.uts'; // 导入 i18n 国际化配置实例
-import router from '@/src/router/index.uts'; // 导入业务路由系统实例
+import pinia from './src/store/index.ts'; // 导入 Pinia 状态管理实例（在 App-Android 平台上强制进行顶层定义约束）
+import i18n from './src/i18n/index.ts'; // 导入 i18n 国际化配置实例
+import router from '@/src/router/index.ts'; // 导入业务路由系统实例
+// #ifdef MP-ALIPAY
 import { interceptNativeBack } from '@/uni_modules/route-bestX/index.uts';
+// #endif
 
 /**
  * 创建应用实例的入口函数
@@ -20,23 +22,6 @@ export function createApp() {
     onBackPress(): boolean {
       interceptNativeBack();
       return false;
-    }
-  });
-  // #endif
-
-  // Android VDOM 的系统返回键 / 手势返回同样绕过 uni.navigateBack 拦截器。
-  // 在原生出栈前补跑守卫：有上一页才处理（根页继续交给「再按一次退出」），
-  // 守卫拦截时返回 true 吞掉本次返回，避免页面已经退出后才执行 beforeEach。
-  // #ifdef APP-ANDROID && !VUE3-VAPOR
-  app.mixin({
-    onBackPress(options: OnBackPressOptions): boolean {
-      if (options.from != 'backbutton') {
-        return false;
-      }
-      if (getCurrentPages().length <= 1) {
-        return false;
-      }
-      return !interceptNativeBack();
     }
   });
   // #endif

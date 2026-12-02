@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { safeHideNativeTabBar, safeRestoreNativeTabBar } from '@/src/tabbar/core/native.uts';
-import { needHideNativeTabbar } from '@/src/tabbar/core/strategy.uts';
+import { safeHideNativeTabBar, safeRestoreNativeTabBar } from '@/src/tabbar/core/native.ts';
+import { needHideNativeTabbar } from '@/src/tabbar/core/strategy.ts';
 
 describe('native tabbar safety', () => {
   beforeEach(() => {

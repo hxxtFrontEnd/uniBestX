@@ -2419,7 +2419,7 @@ export default function uniPagesPlugin(userOptions: UniPagesOptions = {}): Plugi
   const isConfigFile = (filePath: string): boolean => {
     const normalized = filePath.replace(/\\/g, '/');
     const configPath = path.resolve(projectRoot, options.configFile).replace(/\\/g, '/');
-    const tabbarConfigPath = path.resolve(projectRoot, 'src/tabbar/config.uts').replace(/\\/g, '/');
+    const tabbarConfigPath = path.resolve(projectRoot, 'src/tabbar/config.ts').replace(/\\/g, '/');
     const envPath = path.resolve(projectRoot, '.env').replace(/\\/g, '/');
     return (
       normalized === configPath
@@ -2524,7 +2524,7 @@ export default function uniPagesPlugin(userOptions: UniPagesOptions = {}): Plugi
       server = s;
       const pagesDir = path.resolve(projectRoot, options.dir);
       const configPath = path.resolve(projectRoot, options.configFile);
-      const tabbarConfigPath = path.resolve(projectRoot, 'src/tabbar/config.uts');
+      const tabbarConfigPath = path.resolve(projectRoot, 'src/tabbar/config.ts');
       const envPath = path.resolve(projectRoot, '.env');
 
       if (fs.existsSync(pagesDir)) {

@@ -16,7 +16,7 @@ const DEFAULT_IGNORED_PATTERNS: (string | RegExp)[] = [
   '--allowArbitraryExtensions',
   'allowArbitraryExtensions',
   'rice-ui',
-  'useChildren.uts',
+  'useChildren.ts',
   'No overload matches this call',
   'neither type sufficiently overlaps',
   'Conversion of type',

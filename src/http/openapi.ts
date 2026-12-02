@@ -1,0 +1,71 @@
+/**
+ * openapi-ts-request 业务网络驱动适配器
+ *
+ * 抹平 openapi-ts-request 自动生成代码的调用风格 (url, options)
+ * 与 unibestX 业务实例 (http / secondaryHttp) 的连接。
+ */
+
+import { http } from '@/src/http/instances/default.ts';
+import { secondaryHttp } from '@/src/http/instances/secondary.ts';
+import type { HttpClient, HttpRequestConfig } from '@/uni_modules/request-bestX/index.uts';
+
+/**
+ * openapi 请求参数类型（直接复用底层强类型的 HttpRequestConfig）
+ */
+export type OpenApiRequestOptions = HttpRequestConfig;
+
+/**
+ * 通用请求执行器：组装 url 与 options 并发起请求
+ */
+function executeRequest<T>(client: HttpClient, url: string, options: HttpRequestConfig | null = null): Promise<T> {
+  const config = (options != null ? options! : ({} as HttpRequestConfig));
+  config.url = url;
+  return client.request<T>(config);
+}
+
+/**
+ * 组装「带请求体」的请求配置（供 openapi-ts-request 生成的接口函数复用）
+ *
+ * 生成器默认产物是 `{ method, headers, data, ...(options || {}) }` 这种内联对象字面量 +
+ * 展开覆盖，UTS 既不允许在参数位置直接声明对象字面量类型，也不鼓励对强类型对象做展开。
+ * 因此统一收敛到本函数：先取 options 作为基底，缺省项再补默认值。
+ *
+ * @param method 默认 HTTP 方法（options 里已指定时以 options 为准）
+ * @param body 请求体（可空）
+ * @param options 调用方覆盖项（可空）
+ * @param contentType 默认 Content-Type（options.headers 非空时以 options 为准）
+ */
+export function buildBodyRequestConfig(
+  method: string,
+  body: any | null,
+  options?: OpenApiRequestOptions | null,
+  contentType: string = 'application/json'
+): OpenApiRequestOptions {
+  const config: OpenApiRequestOptions = options != null ? options! : ({} as OpenApiRequestOptions);
+  if (config.method == null) {
+    config.method = method;
+  }
+  if (config.headers == null) {
+    config.headers = { 'Content-Type': contentType } as UTSJSONObject;
+  }
+  if (config.data == null) {
+    config.data = body;
+  }
+  return config;
+}
+
+/**
+ * 主服务请求函数（默认走主服务器 http / /api）
+ */
+export function request<T>(url: string, options: HttpRequestConfig | null = null): Promise<T> {
+  return executeRequest<T>(http, url, options);
+}
+
+/**
+ * 副服务请求函数（显式强制走副服务器 secondaryHttp / /api-secondary）
+ */
+export function secondaryRequest<T>(url: string, options: HttpRequestConfig | null = null): Promise<T> {
+  return executeRequest<T>(secondaryHttp, url, options);
+}
+
+export default request;

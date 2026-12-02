@@ -15,15 +15,14 @@ description: unibestX 最高底线 —— 任何代码都不能违反的框架�
   - 端专属未声明符号（`window`、`my`、`wx`、`plus`）→ 必须 `// #ifdef ...` 物理隔离，普通 `if` 拦不住原生编译期符号解析（`error18`）。
 - **条件编译标记永远不写斜杠前缀**，注释里也只写标记本身。
 
-## 2. UTS 类型
+## 2. TypeScript 与 UTS 边界（Vapor Only）
 
-- **禁止 `interface`**，对象结构一律 `type`。
-- **禁止 `undefined`**，空值只用 `null`；联合只允许 `T | null`。
-- **禁隐式 any / 隐式转换**：条件必须是显式布尔；`number` 与 `Array` 必须标注类型；函数参数与返回值必须标注。
-- **基础类型比较只用 `==` / `!=`**，不用 `===`。
-- **`as` 后面不写泛型实例化别名**（`as PageResult<Item>` ✅，`as FooPageResult` ❌，运行期 `ReferenceError`）。
-- **定时器句柄赋值防红线（TS2322）**：当定时器变量显式标注 `: number` 时，`setTimeout` / `setInterval` 赋值必须就地双层强转 `(setTimeout(...) as any) as number` / `(setInterval(...) as any) as number`，消除 VSCode / Volar 因 Node 全局类型污染导致的「不能将类型“Timeout”分配给类型“number”」报错与单层 `as number` 时的 TS2352 报错（详见 Skill 分册 1.26）。
-- **禁止属性方法内联声明泛型（UTS110111161）**：在 `type`、`class` 或 `interface` 的属性方法中严禁在方法签名上内联声明泛型形参（如 `fn: <T>(x: T) => T` ❌），必须将泛型提升到外层类型声明 `type Container<T> = { fn: (x: T) => T }`，或在属性中使用具体类型/`any`，或提取为独立顶层具名函数（详见 Skill 分册 1.30）。
+- **业务代码统一使用 TypeScript**：页面（`.uvue`）统一使用 `<script setup lang="ts">`，API / Models / Services / Stores / Composables / Utils / 路由 / 请求层统一使用 `.ts`。
+- **UTS 使用范围**：仅保留在 `main.uts`、编译期 `#ifdef` 平台常量（`platform.uts`）及 `uni_modules/` 原生插件边界。
+- **禁止 `interface`**，对象结构一律 `type`；严禁使用 `any` 逃避类型设计。
+- **空值与严格比较**：业务 TS 代码遵循 `strict: true`，明确处理 `null` / `undefined` 边界。
+- **定时器句柄赋值防红线（TS2322）**：当定时器变量显式标注 `: number` 时，`setTimeout` / `setInterval` 赋值必须就地双层强转 `(setTimeout(...) as any) as number` / `(setInterval(...) as any) as number`。
+- **导入一律别名**：`@/src/...`、`@/uni_modules/...`，不相对穿透；模块导入保留 `.ts` / `.uts` 后缀；第三方模块只从其公开入口导入。
 
 ## 3. 模板与样式底线
 
@@ -37,7 +36,7 @@ description: unibestX 最高底线 —— 任何代码都不能违反的框架�
 - **不脱离 unibestX 内置能力与 UI 生态库**：系统信息、环境变量、Toast、路由、接口请求、通用算法，一律先用项目封装；当 `uni_modules/` 中实际存在对应 UI 组件库（如 `rice-ui` / `uview-ultra`）或生态插件（如 `z-paging-x`、图标、图表等）时，页面若涉及相似功能，**必须优先使用现有组件，严禁无故重复手写造轮子**，并在使用/选型时主动向开发者确认。未安装对应库时不凭空臆造。
 - **导入一律别名**：`@/src/...`、`@/uni_modules/...`，不相对穿透；保留 `.uts` 后缀；第三方模块只从其**公开入口**导入，不穿透内部文件。
 - **禁止循环依赖**：`.uts` / `.ts` / `.js` 依赖必须保持单向 DAG，禁止直接或间接 `A → B → A`；`import`、`import type`、`export *` 与条件编译分支形成的依赖边一律计入。公共类型 / 常量 / 纯函数下沉到零依赖叶子文件（判定与正反例见 Skill 分册 1.22）。
-- **Token 极限防御**：阅读超 200 行文件必须指定 `StartLine` 与 `EndLine` 精准切片，严禁全量 dump 大文件；公共类型一律下沉到零依赖叶子文件 `types.uts`，禁止通过读大组件查类型。
+- **Token 极限防御**：阅读超 200 行文件必须指定 `StartLine` 与 `EndLine` 精准切片，严禁全量 dump 大文件；公共类型一律下沉到零依赖叶子文件 `types.ts`，禁止通过读大组件查类型。
 
 ## 5. 交付
 

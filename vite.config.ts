@@ -173,7 +173,7 @@ export default defineConfig({
   },
   server: {
     host: '0.0.0.0',
-    port: 9527,
+    port: 6070,
     // H5 走代理模式时生效（.env 里 VITE_H5_USE_PROXY=true）；直连模式（false）请求不经过此代理
     proxy: {
       '/api': {
@@ -218,7 +218,7 @@ export default defineConfig({
     // 在同一轮把新页面写入 pages.json。删除 Tab 配置不会触发任何页面删除。
     tabbarViewsPlugin({
       enabled: true,
-      configFile: 'src/tabbar/config.uts'
+      configFile: 'src/tabbar/config.ts'
     }),
     // 自动扫描与路由生成插件（基于 pages.config.json + 页面内 <route>/definePage 声明）
     uniPagesPlugin({

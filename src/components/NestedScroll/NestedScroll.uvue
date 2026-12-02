@@ -1,6 +1,6 @@
-<script setup lang="uts">
+<script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useSlots, watch } from 'vue';
-import { useThemeStore } from '@/src/store/index.uts';
+import { useThemeStore } from '@/src/store/index.ts';
 
 const props = defineProps({
   /** 是否开启下拉刷新 */

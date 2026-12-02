@@ -9,7 +9,7 @@ import {
   toastSuccess,
   toastWarning,
   useToast
-} from '@/src/components/AppToast/index.uts';
+} from '@/src/components/AppToast/index.ts';
 
 describe('appToast and useToast Hook', () => {
   beforeEach(() => {

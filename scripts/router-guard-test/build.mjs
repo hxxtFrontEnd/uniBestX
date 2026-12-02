@@ -25,7 +25,7 @@ const OUT = path.join(SRC_DIR, '.build');
 const PLUGIN_LIB = path.join(ROOT, 'uni_modules/unix-router-guard/lib');
 
 /** 需要从 .uts 转成 .ts 的插件模块 */
-const UTS_SOURCES = ['types.uts', 'url.uts', 'guard.uts'];
+const UTS_SOURCES = ['types.ts', 'url.ts', 'guard.ts'];
 
 /** 原样搬进 .build/ 的 harness 文件 */
 const HARNESS_FILES = ['shim.ts', 'cases.ts', 'run.ts'];
@@ -49,7 +49,7 @@ for (const name of UTS_SOURCES) {
     process.exitCode = 1;
     continue;
   }
-  const out = src.replace(/from '(\.\/[^']+)\.uts'/g, 'from \'$1.ts\'');
+  const out = src.replace(/from '(\.\/[^']+)\.ts'/g, 'from \'$1.ts\'');
   fs.writeFileSync(path.join(OUT, name.replace(/\.uts$/, '.ts')), out);
   console.log(`✓ ${name} → .build/${name.replace(/\.uts$/, '.ts')}`);
 }

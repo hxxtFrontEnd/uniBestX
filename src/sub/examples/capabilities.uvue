@@ -1,0 +1,180 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { fetchExampleList } from '@/src/api/examples/index.ts';
+import { useToast } from '@/src/components/AppToast/useToast.ts';
+import TabbarMaskModal from '@/src/components/TabbarMaskModal/TabbarMaskModal.uvue';
+import { useAppStore, useThemeStore } from '@/src/store/index.ts';
+import { buildThemeCssVars, showUiFeedback } from '@/src/ui/index.ts';
+
+definePage({
+  name: 'exampleCapabilities',
+  layout: 'navbar',
+  showBack: true,
+  style: {
+    navigationBarTitleText: '核心能力示例',
+    navigationStyle: 'custom'
+  }
+});
+
+const STORAGE_KEY = 'template:example:note';
+const toast = useToast();
+const appStore = useAppStore();
+const themeStore = useThemeStore();
+
+// 1. 弹窗示例状态
+const modalVisible = ref<boolean>(false);
+
+// 2. 状态管理 + 主题 Token 示例
+const themeVars = computed((): Record<string, string> => {
+  return buildThemeCssVars(themeStore.state.activeTheme, themeStore.state.isDark);
+});
+
+function handleToggleTheme(): void {
+  const nextMode = themeStore.state.isDark ? 'light' : 'dark';
+  themeStore.setThemeMode(nextMode);
+  toast.success(`已切换为${nextMode === 'dark' ? '深色' : '浅色'}模式`);
+}
+
+// 3. 弹窗示例操作
+function handleOpenCustomModal(): void {
+  modalVisible.value = true;
+}
+
+function handleOpenNativeModal(): void {
+  uni.showModal({
+    title: '原生确认弹窗',
+    content: '这是 uni.showModal 的跨端原生弹窗示例。',
+    success: (res) => {
+      if (res.confirm) {
+        showUiFeedback('已点击确认', 'success');
+      }
+    }
+  });
+}
+
+// 4. API 请求示例
+const apiStatus = ref<string>('尚未发起请求');
+async function handleTestApi(): Promise<void> {
+  apiStatus.value = '请求中...';
+  try {
+    const list = await fetchExampleList();
+    apiStatus.value = `请求成功，返回 ${list.length} 条记录`;
+  }
+  catch (err) {
+    const msg = err instanceof Error ? err.message : '请求已触发错误处理';
+    apiStatus.value = `已捕获错误：${msg}`;
+  }
+}
+
+// 5. 本地持久化示例
+const storageInput = ref<string>('hello-vapor-ts');
+const storageLoaded = ref<string>(`${uni.getStorageSync(STORAGE_KEY) ?? ''}`);
+
+function handleSaveStorage(): void {
+  uni.setStorageSync(STORAGE_KEY, storageInput.value);
+  storageLoaded.value = `${uni.getStorageSync(STORAGE_KEY) ?? ''}`;
+  toast.success('已持久化到本地存储');
+}
+</script>
+
+<template>
+  <view class="flex-1 bg-slate-50 dark:bg-slate-900 p-4" :style="themeVars">
+    <!-- 1. 状态管理示例 -->
+    <view class="mb-3 rounded-lg bg-white dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+      <view class="flex flex-row items-center justify-between">
+        <text class="text-sm font-bold text-slate-900 dark:text-slate-100">
+          1. 状态管理与 Wot UI X 主题示例
+        </text>
+        <wd-tag type="primary" size="small">
+          Vapor Only
+        </wd-tag>
+      </view>
+      <text class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        当前运行模式：{{ appStore.state.mode }} ｜ 深色态：{{ themeStore.state.isDark ? '开启' : '关闭' }}
+      </text>
+      <view class="mt-3">
+        <wd-button type="primary" block @click="handleToggleTheme">
+          切换亮/暗外观模式
+        </wd-button>
+      </view>
+    </view>
+
+    <!-- 2. 弹窗示例 -->
+    <view class="mb-3 rounded-lg bg-white dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+      <text class="text-sm font-bold text-slate-900 dark:text-slate-100">
+        2. 弹窗与反馈示例
+      </text>
+      <view class="mt-3 flex flex-row">
+        <view
+          class="flex-1 mr-2 rounded bg-slate-800 py-2 items-center justify-center"
+          @click="handleOpenCustomModal"
+        >
+          <text class="text-xs font-bold text-white">
+            自定义弹窗
+          </text>
+        </view>
+        <view
+          class="flex-1 rounded bg-slate-600 py-2 items-center justify-center"
+          @click="handleOpenNativeModal"
+        >
+          <text class="text-xs font-bold text-white">
+            原生 showModal
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. API 请求示例 -->
+    <view class="mb-3 rounded-lg bg-white dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+      <text class="text-sm font-bold text-slate-900 dark:text-slate-100">
+        3. API 请求示例（http + TypeScript）
+      </text>
+      <text class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+        状态：{{ apiStatus }}
+      </text>
+      <view
+        class="mt-3 rounded bg-teal-600 py-2 items-center justify-center"
+        @click="handleTestApi"
+      >
+        <text class="text-xs font-bold text-white">
+          发起 GET 示例请求
+        </text>
+      </view>
+    </view>
+
+    <!-- 4. 本地持久化示例 -->
+    <view class="rounded-lg bg-white dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700">
+      <text class="text-sm font-bold text-slate-900 dark:text-slate-100">
+        4. 本地持久化示例（uni.setStorageSync）
+      </text>
+      <input
+        v-model="storageInput"
+        class="mt-2 h-9 px-3 rounded border border-slate-200 dark:border-slate-600 text-xs text-slate-900 dark:text-slate-100"
+        placeholder="输入待持久化文本"
+      />
+      <text class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        当前读取值：{{ storageLoaded.length > 0 ? storageLoaded : '（空）' }}
+      </text>
+      <view
+        class="mt-3 rounded bg-teal-600 py-2 items-center justify-center"
+        @click="handleSaveStorage"
+      >
+        <text class="text-xs font-bold text-white">
+          写入并回读本地存储
+        </text>
+      </view>
+    </view>
+
+    <TabbarMaskModal
+      v-model:visible="modalVisible"
+      title="模板自定义弹窗示例"
+      confirm-text="知道了"
+    >
+      <text class="text-xs text-slate-600 dark:text-slate-300">
+        该弹窗基于模板内置 TabbarMaskModal 组件渲染，支持响应式 v-model:visible 控制。
+      </text>
+    </TabbarMaskModal>
+  </view>
+</template>
+
+<style scoped lang="scss"></style>

@@ -160,7 +160,7 @@ for (const config of configs) {
           matched = true;
         }
         if (file.includes('ts') || file.includes('[jt]s')) {
-          newFiles.push('**/*.uts');
+          newFiles.push('**/*.ts');
           matched = true;
         }
       }
@@ -274,7 +274,7 @@ for (const config of configs) {
 }
 
 configs.push({
-  files: ['**/*.uts', '**/*.uvue'],
+  files: ['**/*.ts', '**/*.uvue'],
   ignores: [
     'uni_modules/**',
     '**/uni_modules/**',
@@ -328,7 +328,7 @@ configs.push({
 });
 
 configs.push({
-  files: ['**/*.vue', '**/*.uvue', '**/*.uts', '**/*.ts', '**/*.js'],
+  files: ['**/*.vue', '**/*.uvue', '**/*.ts', '**/*.ts', '**/*.js'],
   ignores: ['**/*.d.ts'],
   rules: {
 

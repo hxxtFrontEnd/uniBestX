@@ -30,6 +30,11 @@ declare module '*.uvue' {
   export default component;
 }
 
+declare module '*.vue' {
+  const component: any;
+  export default component;
+}
+
 // ---------- lime-i18n ----------
 // 真源：uni_modules/lime-i18n/common/index.uts
 declare module '@/uni_modules/lime-i18n' {
@@ -41,42 +46,6 @@ declare module '@/uni_modules/lime-i18n' {
 // 真源：uni_modules/lime-dayuts/index.ts
 declare module '@/uni_modules/lime-dayuts' {
   export function dayuts(...args: any[]): any;
-}
-
-// ---------- x-pinia-s：uni-app-x 严格类型版 Pinia ----------
-// 真源：uni_modules/x-pinia-s/index.uts、instans/storeBase.uts、instans/defineStore.uts
-declare module '@/uni_modules/x-pinia-s' {
-  export class PiniaStoreBase {
-    $id: string;
-    constructor();
-    protected bindState(state: any): void;
-    _doReset(): void;
-    _hydrate(data: any): void;
-    _serialize(): any;
-    $patch(partial: any): void;
-    $reset(): void;
-    $subscribe(cb: any): any;
-    $onAction(cb: any): any;
-    $dispose(): void;
-  }
-  export function defineStore<T>(id: string, factory: () => T): () => T;
-  export function createPinia(): any;
-  export function setActivePinia(pinia: any): void;
-  export function getActivePinia(): any;
-  export function createPersistPlugin(opts?: any): any;
-  export function clearPersistedState(): void;
-  export type PersistOptions = any;
-  export type PersistSerializer = any;
-  export type IPinia = any;
-  export type PiniaPlugin = any;
-  export type PiniaPluginContext = any;
-}
-
-// ---------- x-pinia-s 的子路径类型（以显式 .uts 路径导入，通配声明会降级为命名空间） ----------
-// 真源：uni_modules/x-pinia-s/instans/types.uts
-declare module '@/uni_modules/x-pinia-s/instans/types.uts' {
-  export type PersistOptions = any;
-  export type PersistSerializer = any;
 }
 
 // ---------- z-paging-x 组件实例类型（<z-paging-x ref="pagingX"> 中 ref 的类型） ----------
@@ -94,3 +63,121 @@ type ZPagingXComponentPublicInstance = import('vue').ComponentPublicInstance & {
   scrollToBottom: (animate: boolean) => void;
   scrollToY: (y: number, animate: boolean) => void;
 };
+
+// ---------- platform.uts（编译期 #ifdef 平台常量叶子模块） ----------
+declare module '@/src/config/env/platform.uts' {
+  export const platform: string;
+  export const appPlatform: string;
+  export const uvueTargetLanguage: string;
+  export const utsPlatform: string;
+  export const isH5: boolean;
+  export const isWeb: boolean;
+  export const isAppAndroid: boolean;
+  export const isAppIOS: boolean;
+  export const isAppHarmony: boolean;
+  export const isApp: boolean;
+  export const isAppPlus: boolean;
+  export const isMp: boolean;
+  export const isMpWeixin: boolean;
+  export const isMpAlipay: boolean;
+  export const isMpBaidu: boolean;
+  export const isMpToutiao: boolean;
+  export const isMpKuaishou: boolean;
+  export const isMpQQ: boolean;
+  export const isMpLark: boolean;
+  export const isMpJD: boolean;
+  export const isMpXHS: boolean;
+  export const isMp360: boolean;
+  export const isMpHarmony: boolean;
+  export const isAppX: boolean;
+  export const isUVue: boolean;
+  export const isAppXVapor: boolean;
+  export const isH5Weixin: boolean;
+  export const isH5Weibo: boolean;
+  export const isH5Alipay: boolean;
+}
+
+// ---------- request-bestX ----------
+declare module '@/uni_modules/request-bestX/index.uts' {
+  const anyExport: any;
+  export type HttpRequestConfig = Record<string, any>;
+  export type HttpClientOptions = Record<string, any>;
+  export type RespondedOptions = Record<string, any>;
+  export type DownloadResult = Record<string, any>;
+  export type RequestConfig = Record<string, any>;
+  export type RequestResponse<T = any> = Record<string, any> & { data?: T };
+  export type RequestClient = any;
+  export type RequestInterceptor = any;
+  export type ResponseInterceptor = any;
+  export class HttpError extends Error {
+    statusCode?: number;
+    code?: number | string;
+    data?: any;
+    constructor(message?: string, code?: number | string, data?: any);
+  }
+  export class HttpClient {
+    constructor(options?: HttpClientOptions);
+    request<T = any>(config: HttpRequestConfig): Promise<T>;
+    get<T = any>(url: string, params?: any, config?: HttpRequestConfig): Promise<T>;
+    post<T = any>(url: string, data?: any, config?: HttpRequestConfig): Promise<T>;
+    put<T = any>(url: string, data?: any, config?: HttpRequestConfig): Promise<T>;
+    delete<T = any>(url: string, params?: any, config?: HttpRequestConfig): Promise<T>;
+    upload<T = any>(urlOrConfig: string | HttpRequestConfig, config?: HttpRequestConfig): Promise<T>;
+    download(urlOrConfig: string | HttpRequestConfig, config?: HttpRequestConfig): Promise<DownloadResult>;
+    [key: string]: any;
+  }
+  export const ContentTypeEnum: Record<string, string>;
+  export const defaultLifecycle: Record<string, any>;
+  export const cloneConfig: (...args: any[]) => HttpRequestConfig;
+  export const createHttpClient: (...args: any[]) => HttpClient;
+  export const extractErrorMessage: (...args: any[]) => string;
+  export const extractStatusCode: (...args: any[]) => number;
+  export const createRequest: (...args: any[]) => any;
+  export const RequestClientError: any;
+  export const request: any;
+  export const createHttp: (...args: any[]) => any;
+  export default anyExport;
+}
+
+// ---------- route-bestX ----------
+declare module '@/uni_modules/route-bestX/index.uts' {
+  export type RouteLocationNormalized = Record<string, any>;
+  export type RouteGuardContext = Record<string, any>;
+  export type RouteTarget = Record<string, any>;
+  export type GuardResult = {
+    pass: boolean;
+    redirect?: string;
+    replace?: boolean;
+    [key: string]: any;
+  };
+  export type NextFunction = (nextTarget?: any) => void;
+  export type RouteBeforeGuard = (to: any, from: any, next?: any) => any;
+  export type RouteAfterHook = (to: any, from: any) => void;
+  export type RouteErrorHook = (err: any) => void;
+  export type RouterOptions = Record<string, any>;
+  export type Router = any;
+  export const createRouter: (options?: RouterOptions) => any;
+  export const setPageMetaJson: (json: string | Record<string, any>) => void;
+  export const useRoute: () => any;
+  export const useRouter: () => any;
+  export const checkDirectEntry: (options?: any) => void;
+  export const interceptNativeBack: () => boolean;
+  export const interceptNativeTabSwitch: (...args: any[]) => any;
+  export const getCurrentPath: () => string;
+  export const getRouteMeta: (path: string) => Record<string, any> | null;
+  export const isSamePath: (a: string, b: string) => boolean;
+  export const isBypassInterceptorOnce: () => boolean;
+  export const setBypassInterceptorOnce: (val: boolean) => void;
+  export const setBeforeSyncRouteHook: (hook: (...args: any[]) => void) => void;
+  export const markSilentNavigateBack: (delta?: number | string) => void;
+  export const applyRouteFromUrl: (url: string) => void;
+  export const cleanPath: (path: string) => string;
+  export const parseUrlToObj: (url: string) => { path: string; query: Map<string, string> };
+  export const buildGuardContext: (...args: any[]) => RouteGuardContext;
+  export const runRouterGuard: (...args: any[]) => GuardResult;
+  export const runAfterEachHooks: (...args: any[]) => void;
+  export const syncRouteState: () => void;
+  export const routeState: Record<string, any>;
+  export const normalizePath: (path: string) => string;
+  export const parseQuery: (url: string) => Record<string, any>;
+}

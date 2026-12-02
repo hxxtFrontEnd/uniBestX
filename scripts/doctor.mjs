@@ -295,7 +295,7 @@ function checkConfigIntegrity() {
     ['index.html', 'H5 入口模板'],
     ['uni.scss', 'SCSS 全局变量'],
     ['main.css', 'Tailwind CSS 入口'],
-    ['src/tabbar/config.uts', 'TabBar 配置文件']
+    ['src/tabbar/config.ts', 'TabBar 配置文件']
   ];
 
   let missingCount = 0;

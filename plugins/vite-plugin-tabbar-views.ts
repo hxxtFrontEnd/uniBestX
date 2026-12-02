@@ -10,7 +10,7 @@ export type TabbarViewsOptions = {
   enabled?: boolean;
   /** 缺失 Tab 页面时是否自动补建模板，默认 true；只会新增，不会覆盖或删除已有页面 */
   autoCreatePage?: boolean;
-  /** TabBar 配置文件路径，默认 'src/tabbar/config.uts' */
+  /** TabBar 配置文件路径，默认 'src/tabbar/config.ts' */
   configFile?: string;
   /** 生成的 TabViews 调度组件路径，默认 'src/tabbar/components/TabViews.uvue' */
   targetFile?: string;
@@ -170,8 +170,8 @@ export function renderTabPageScaffold(entry: TabbarPageEntry): string {
   </view>
 </template>
 
-<script setup lang="uts">
-import { useTabPage, useTabPageShell } from '@/src/tabbar/index.uts';
+<script setup lang="ts">
+import { useTabPage, useTabPageShell } from '@/src/tabbar/index.ts';
 import { useRouter } from '@/uni_modules/route-bestX/index.uts';
 
 definePage(() => {
@@ -239,7 +239,7 @@ export function scaffoldMissingTabPages(projectRoot: string, options: TabbarView
   if (options.autoCreatePage === false) {
     return [];
   }
-  const configFile = options.configFile ?? 'src/tabbar/config.uts';
+  const configFile = options.configFile ?? 'src/tabbar/config.ts';
   const entries = readTabbarPageEntries(projectRoot, configFile);
   const created: string[] = [];
   for (let i = 0; i < entries.length; i++) {
@@ -354,7 +354,7 @@ function mergeEquivalentViewVariants(variants: ViewEntryVariant[]): ViewEntryVar
  * 普通 Tab 直接复用页面 .uvue；宿主页通过 tabHost slot 注入，避免页面自引用。
  */
 export function generateTabViews(projectRoot: string, options: TabbarViewsOptions = {}): void {
-  const configFile = options.configFile ?? 'src/tabbar/config.uts';
+  const configFile = options.configFile ?? 'src/tabbar/config.ts';
   const configPath = path.resolve(projectRoot, configFile);
   if (!fs.existsSync(configPath)) {
     return;
@@ -630,11 +630,11 @@ ${contentBlocks}
   </view>
 </template>
 
-<script setup lang="uts">
+<script setup lang="ts">
 ${importLines}
 import TabContent from './TabContent.uvue';
 import { reactive, watch } from 'vue';
-import { useTabbar } from '@/src/tabbar/index.uts';
+import { useTabbar } from '@/src/tabbar/index.ts';
 
 const { curIdx } = useTabbar();
 const renderedTabs: Array<boolean> = reactive([${viewsEntries.map(() => 'false').join(', ')}]);
@@ -743,7 +743,7 @@ export default function tabbarViewsPlugin(options: TabbarViewsOptions = {}): Plu
       if (options.enabled === false) {
         return;
       }
-      const configFile = options.configFile ?? 'src/tabbar/config.uts';
+      const configFile = options.configFile ?? 'src/tabbar/config.ts';
       const configAbsPath = path.resolve(projectRoot, configFile);
 
       server.watcher.on('change', (file) => {
